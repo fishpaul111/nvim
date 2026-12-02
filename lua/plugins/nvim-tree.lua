@@ -22,18 +22,21 @@ renderer = {
 		},
 	},
 },
-	view = {
-		width = 25,
-		side = 'right',
+view = {
+    width = {
+		min = 30,
+		max = -1
 	},
-	sync_root_with_cwd = true, --fix to open cwd with tree
-	respect_buf_cwd = true,
-	update_cwd = true,
-	update_focused_file = {
-		enable = true,
-		update_cwd = true,
-		update_root = true,
-	},
+    side = 'right',
+},
+sync_root_with_cwd = true, --fix to open cwd with tree
+respect_buf_cwd = true,
+update_cwd = true,
+update_focused_file = {
+    enable = true,
+    update_cwd = true,
+    update_root = true,
+},
 })
 
 vim.g.nvim_tree_respect_buf_cwd = 1
