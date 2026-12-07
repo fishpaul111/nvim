@@ -1,22 +1,19 @@
 local wk = require("which-key")
-wk.add({
-{ "<leader>p", desc = "fzf" },
-{ "<leader>u", desc = "open url" },
-{ "<leader>z", desc = "floating terminal" },
-{ "<leader>g", desc = "grep" },
-{ "<leader>G", desc = "grep under cursor" },
-{ "<leader>t", desc = "view files" },
--- { "<leader>d", desc = "duplicate file" },
--- { "<leader>x", desc = "chmod +x" },
--- { "<leader>R", desc = "reload config" },
--- { "<leader>vs", desc = "vsplit next buf" },
--- { "<leader>w", desc = "write" },
--- { "<leader>W", desc = "toggle wrap" },
--- { "<leader>q", desc = "close buf" },
--- { "<leader>Q", desc = "close buf!" },
--- { "<leader>U", desc = "close ALL buf" },
--- { "<leader>nn", desc = "toggle relative nums" },
--- { "<leader>H", desc = "htop terminal" },
--- { "<leader>T", desc = "git status" },
--- { "<leader>F", desc = "fzf opts" },
+local opts = {
+    mode = "n", -- only in normal mode
+	prefix = "<leader>",
+	delay = 1000,
+}
+-- WIP
+wk.register({
+u = { desc = "open url" },
+{ "<leader>f", desc = "grep" },
+{ "<leader>F", desc = "grep under cursor" },
+{ "<leader>e", desc = "view filetree" },
+{ "<leader>R", desc = "reload nvim config" },
+{ "<leader>w", desc = "write" },
+{ "<leader>q", desc = "close buffer" },
+}, 
+{
+    delay = 1000,
 })

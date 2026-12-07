@@ -20,9 +20,9 @@ require("barbar").setup({
       [vim.diagnostic.severity.ERROR] = {enabled = true, icon = ' '},
     },
     gitsigns = {
-      added = {enabled = true, icon = ' '},
-      changed = {enabled = true, icon = ' '},
-      deleted = {enabled = true, icon = ' '},
+      --added = {enabled = true, icon = ' '},
+      --changed = {enabled = true, icon = ' '},
+      --deleted = {enabled = true, icon = ' '},
     },
     separator = {left = '▎', right = ''},
 
@@ -31,7 +31,7 @@ require("barbar").setup({
 
     -- Configure the icons on the bufferline when modified or pinned.
     -- Supports all the base icon options.
-    modified = {button = '●'},
+    modified = {button = '*'},
     pinned = {button = '', filename = true},
 
     -- Configure the icons on the bufferline based on the visibility of a buffer.
@@ -43,17 +43,6 @@ require("barbar").setup({
   },
 
   sidebar_filetypes = {   -- Set the filetypes which barbar will offset itself for
-    -- Use the default values: {event = 'BufWinLeave', text = '', align = 'left'}
     NvimTree = true,
-    -- Or, specify the text used for the offset:
-    undotree = {
-      text = 'undotree',
-      align = 'left', -- *optionally* specify an alignment (either 'left', 'center', or 'right')
-    },
-    -- Or, specify the event which the sidebar executes when leaving:
-    ['neo-tree'] = {event = 'BufWipeout'},
-    -- Or, specify all three
-    Outline = {event = 'BufWinLeave', text = 'symbols-outline', align = 'right'},
   },
-  maximum_length = 25, -- Sets the maximum buffer name length.
 })
