@@ -1,7 +1,7 @@
 require("nvim-tree").setup({
 actions = {
 	open_file = {
-		quit_on_open = true,
+		quit_on_open = false,
 	},
 },
 renderer = {
@@ -10,24 +10,24 @@ renderer = {
 --either add extra space, disable icons, or change font
 	icons = {
 		show = {
-		file = false,
-		folder = false,
-		folder_arrow = true,
-		git = true,
+		    file = false,
+		    folder = false,
+		    folder_arrow = true,
+		    git = true,
 		},
 		glyphs = {
-			git = {
-				untracked = "*",
-			},
-		},
+		    git = {
+				untracked = "+",
+			    unstaged = "*",
+			}
+		}
 	},
 },
 view = {
     width = {
-		min = 30,
-		max = -1
+		min = 31,
 	},
-    side = 'right',
+	side = "right",
 },
 sync_root_with_cwd = true, --fix to open cwd with tree
 respect_buf_cwd = true,
