@@ -33,8 +33,11 @@ local projects = {
 
 -- Return the work-project configuration that owns a path, if any.
 function M.project(path)
+  if type(path) ~= "string" or path == "" then
+    return
+  end
   for _, project in ipairs(projects) do
-    if vim.startswith(path, project.root) then
+    if project.root and vim.startswith(path, project.root) then
       return project
     end
   end
