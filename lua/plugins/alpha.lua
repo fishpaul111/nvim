@@ -18,7 +18,7 @@ dashboard.section.buttons.val = {
     "󰍉  Find file",
     [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files() end<CR>]]
   ),
-  dashboard.button("t", "  Tree", ":NvimTreeOpen<CR>"),
+  dashboard.button("e", "  Tree", ":NvimTreeOpen<CR>"),
   dashboard.button("c", "  Config", ":e ~/.config/nvim/<CR>"),
   dashboard.button("m", "  Mappings", ":e ~/.config/nvim/lua/config/mappings.lua<CR>"),
   dashboard.button("q", "󰅙  Quit", ":q!<CR>"),

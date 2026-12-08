@@ -1,16 +1,8 @@
 local M = {}
 
 local dependencies = {
-  { name = "curl", commands = { "curl" }, reason = "vim-plug bootstrap and Tree-sitter downloads" },
-  { name = "tar", commands = { "tar" }, reason = "extracting Tree-sitter parser sources" },
-  { name = "gzip", commands = { "gzip" }, reason = "decompressing Tree-sitter parser archives" },
+  { name = "curl", commands = { "curl" }, reason = "vim-plug bootstrap" },
   { name = "git", commands = { "git" }, reason = "plugin installation and Git integrations" },
-  { name = "tree-sitter", commands = { "tree-sitter" }, reason = "installing Tree-sitter parsers" },
-  {
-    name = "C compiler (cc, gcc, or clang)",
-    commands = { "cc", "gcc", "clang" },
-    reason = "compiling Tree-sitter parsers",
-  },
   { name = "fzf", commands = { "fzf" }, reason = "fuzzy finder mappings" },
   { name = "rg", commands = { "rg" }, reason = "search mappings" },
   { name = "xdg-open", commands = { "xdg-open" }, reason = "the open-URL mapping" },
@@ -63,15 +55,6 @@ function M.ensure(command)
     { title = "Neovim dependency" }
   )
   return false
-end
-
--- Check whether all tools needed to install Tree-sitter parsers are available.
-function M.can_install_treesitter()
-  return M.has("tree-sitter")
-    and M.has("curl")
-    and M.has("tar")
-    and M.has("gzip")
-    and M.has_any({ "cc", "gcc", "clang" })
 end
 
 -- Notify once about command-line dependencies that are missing.
