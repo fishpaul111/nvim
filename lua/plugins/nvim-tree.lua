@@ -1,48 +1,48 @@
 local cli = require("config.cli")
 
 require("nvim-tree").setup({
-git = {
-	enable = cli.has("git"),
-},
-actions = {
-	open_file = {
-		quit_on_open = false,
-	},
-},
-renderer = {
---note on icons:
---in some terminals, some patched fonts cut off glyphs if not given extra space
---either add extra space, disable icons, or change font
-	icons = {
-		show = {
-		    file = false,
-		    folder = false,
-		    folder_arrow = true,
-			git = cli.has("git"),
-		},
-		glyphs = {
-		    git = {
-				untracked = "+",
-			    unstaged = "*",
-			}
-		}
-	},
-},
-view = {
-	width = {
-		min = 31,
-		max = "50%",
-	},
-	side = "right",
-},
-sync_root_with_cwd = true, --fix to open cwd with tree
-respect_buf_cwd = true,
-update_cwd = true,
-update_focused_file = {
+  git = {
+    enable = cli.has("git"),
+  },
+  actions = {
+    open_file = {
+      quit_on_open = false,
+    },
+  },
+  renderer = {
+    --note on icons:
+    --in some terminals, some patched fonts cut off glyphs if not given extra space
+    --either add extra space, disable icons, or change font
+    icons = {
+      show = {
+        file = false,
+        folder = false,
+        folder_arrow = true,
+        git = cli.has("git"),
+      },
+      glyphs = {
+        git = {
+          untracked = "+",
+          unstaged = "*",
+        },
+      },
+    },
+  },
+  view = {
+    width = {
+      min = 31,
+      max = "50%",
+    },
+    side = "right",
+  },
+  sync_root_with_cwd = true, --fix to open cwd with tree
+  respect_buf_cwd = true,
+  update_cwd = true,
+  update_focused_file = {
     enable = true,
     update_cwd = true,
     update_root = true,
-},
+  },
 })
 
 vim.g.nvim_tree_respect_buf_cwd = 1

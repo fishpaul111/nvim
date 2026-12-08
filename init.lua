@@ -2,64 +2,72 @@
 local cli = require("config.cli")
 cli.report_missing()
 
-local data_dir = vim.fn.stdpath('data')
-local plug_path = data_dir .. '/site/autoload/plug.vim'
+local data_dir = vim.fn.stdpath("data")
+local plug_path = data_dir .. "/site/autoload/plug.vim"
 if vim.fn.filereadable(plug_path) == 0 then
-	-- vim-plug needs curl to bootstrap itself and git to download plugins.
-	if not cli.has("curl") or not cli.has("git") then
-		return
-	end
-	local download = vim.system({ 'curl', '-fsSL', '--create-dirs', '-o', plug_path,
-		'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim' }, { text = true }):wait()
-	if download.code ~= 0 then
-		vim.notify('Could not download vim-plug: ' .. download.stderr, vim.log.levels.ERROR)
-		return
-	end
-	vim.o.runtimepath = vim.o.runtimepath
+  -- vim-plug needs curl to bootstrap itself and git to download plugins.
+  if not cli.has("curl") or not cli.has("git") then
+    return
+  end
+  local download = vim
+    .system({
+      "curl",
+      "-fsSL",
+      "--create-dirs",
+      "-o",
+      plug_path,
+      "https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim",
+    }, { text = true })
+    :wait()
+  if download.code ~= 0 then
+    vim.notify("Could not download vim-plug: " .. download.stderr, vim.log.levels.ERROR)
+    return
+  end
+  vim.o.runtimepath = vim.o.runtimepath
 end
 
 local vim = vim
-local Plug = vim.fn['plug#']
+local Plug = vim.fn["plug#"]
 
 -- DEFINE PLUGINS --
 vim.g.start_time = vim.fn.reltime()
 vim.g.loaded_netrw = 1
 vim.loader.enable()
-vim.call('plug#begin')
+vim.call("plug#begin")
 
-Plug('catppuccin/nvim', { ['as'] = 'catppuccin' }) --colorscheme
-Plug('rose-pine/neovim', { ['as'] = 'rose-pine' }) --colorscheme
-Plug('nvim-lualine/lualine.nvim') --statusline
-Plug('nvim-tree/nvim-web-devicons') --pretty icons
-Plug('folke/which-key.nvim') --mappings popup
-Plug('romgrk/barbar.nvim') --better buffer tabs
-Plug('goolord/alpha-nvim') --pretty startup
-Plug('nvim-treesitter/nvim-treesitter') --improved syntax
-Plug('nvim-tree/nvim-tree.lua') --file explorer
-Plug('windwp/nvim-autopairs') --autopairs
-Plug('lewis6991/gitsigns.nvim') --git status in editor
-Plug('numToStr/Comment.nvim') --easier comments
-Plug('catgoose/nvim-colorizer.lua', { ['as'] = 'nvim-colorizer-maintained' }) --hightlight for hex colors
-Plug('ibhagwan/fzf-lua') --fuzzy finder and grep
-Plug('MeanderingProgrammer/render-markdown.nvim') --render md inline
-Plug('emmanueltouzery/decisive.nvim') --view csv files
+Plug("catppuccin/nvim", { ["as"] = "catppuccin" }) --colorscheme
+Plug("rose-pine/neovim", { ["as"] = "rose-pine" }) --colorscheme
+Plug("nvim-lualine/lualine.nvim") --statusline
+Plug("nvim-tree/nvim-web-devicons") --pretty icons
+Plug("folke/which-key.nvim") --mappings popup
+Plug("romgrk/barbar.nvim") --better buffer tabs
+Plug("goolord/alpha-nvim") --pretty startup
+Plug("nvim-treesitter/nvim-treesitter") --improved syntax
+Plug("nvim-tree/nvim-tree.lua") --file explorer
+Plug("windwp/nvim-autopairs") --autopairs
+Plug("lewis6991/gitsigns.nvim") --git status in editor
+Plug("numToStr/Comment.nvim") --easier comments
+Plug("catgoose/nvim-colorizer.lua", { ["as"] = "nvim-colorizer-maintained" }) --hightlight for hex colors
+Plug("ibhagwan/fzf-lua") --fuzzy finder and grep
+Plug("MeanderingProgrammer/render-markdown.nvim") --render md inline
+Plug("emmanueltouzery/decisive.nvim") --view csv files
 
-vim.call('plug#end')
+vim.call("plug#end")
 
 -- Wait until vim-plug has installed the plugins before loading their Lua setup.
 for _, plugin in pairs(vim.g.plugs) do
-	if vim.fn.isdirectory(plugin.dir) == 0 then
-		if cli.has('git') then
-			vim.api.nvim_create_autocmd('VimEnter', {
-				once = true,
-				callback = function()
-					vim.cmd('PlugInstall --sync')
-					vim.notify('Restart Neovim to load the installed plugins.')
-				end,
-			})
-		end
-		return
-	end
+  if vim.fn.isdirectory(plugin.dir) == 0 then
+    if cli.has("git") then
+      vim.api.nvim_create_autocmd("VimEnter", {
+        once = true,
+        callback = function()
+          vim.cmd("PlugInstall --sync")
+          vim.notify("Restart Neovim to load the installed plugins.")
+        end,
+      })
+    end
+    return
+  end
 end
 
 -- DEFINE REQUIREMENTS --

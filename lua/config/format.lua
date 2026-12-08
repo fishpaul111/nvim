@@ -14,11 +14,14 @@ M.dependencies = {
   { name = shfmt, commands = { shfmt }, reason = "shell formatting" },
 }
 
+-- Display a formatter warning to the user.
 local function warn(message)
   vim.notify(message, vim.log.levels.WARN, { title = "Run formatter" })
 end
 
+-- Run a formatter command and return its output, warning on failure unless quiet.
 local function run_command(argv, stdin, quiet)
+  -- Convert process-launch failures into a result instead of throwing.
   local ok, result = pcall(function()
     return vim.system(argv, { stdin = stdin, text = true }):wait(10000)
   end)
@@ -35,6 +38,7 @@ local function run_command(argv, stdin, quiet)
   return result.stdout or ""
 end
 
+-- Return the first available executable from a list of candidates.
 local function first_available(commands, cli)
   for _, command in ipairs(commands) do
     if cli.has(command) then
@@ -43,6 +47,7 @@ local function first_available(commands, cli)
   end
 end
 
+-- Resolve a requested clang-format version.
 local function find_clang_version(version, cli)
   local command = "clang-format-" .. version
   if cli.has(command) then
@@ -139,7 +144,9 @@ function M.run()
   end
   local editorconfig = vim.b[buf].editorconfig
   local endofline = output:sub(-1) == "\n"
-  if (type(editorconfig) ~= "table" or editorconfig.insert_final_newline ~= "false") and opts.endofline ~= endofline then
+  if
+    (type(editorconfig) ~= "table" or editorconfig.insert_final_newline ~= "false") and opts.endofline ~= endofline
+  then
     opts.endofline = endofline
     opts.modified = true
   end
