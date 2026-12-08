@@ -1,4 +1,5 @@
 local lualine = require('lualine')
+local has_git = require("config.cli").has("git")
 
 local diagnostics = {
 	"diagnostics",
@@ -51,10 +52,10 @@ options = {
 	},
 
 sections = {
-	lualine_a = { branch },
+	lualine_a = has_git and { branch } or {},
 	lualine_b = { mode },
 	lualine_c = { diagnostics },
-	lualine_x = { diff, "fileformat", "filetype" },
+	lualine_x = has_git and { diff, "fileformat", "filetype" } or { "fileformat", "filetype" },
 	lualine_y = { "location" },
 	lualine_z = { progress },
 	},

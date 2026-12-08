@@ -1,4 +1,9 @@
+local cli = require("config.cli")
+
 require("nvim-tree").setup({
+git = {
+	enable = cli.has("git"),
+},
 actions = {
 	open_file = {
 		quit_on_open = false,
@@ -13,7 +18,7 @@ renderer = {
 		    file = false,
 		    folder = false,
 		    folder_arrow = true,
-		    git = true,
+			git = cli.has("git"),
 		},
 		glyphs = {
 		    git = {
@@ -24,8 +29,9 @@ renderer = {
 	},
 },
 view = {
-    width = {
+	width = {
 		min = 31,
+		max = "50%",
 	},
 	side = "right",
 },

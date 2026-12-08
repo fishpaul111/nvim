@@ -13,7 +13,7 @@ dashboard.section.header.val = {
 
 dashboard.section.buttons.val = {
 	dashboard.button("n", "  New file", ":ene <BAR> startinsert <CR>"),
-	dashboard.button("p", "󰍉  Find file", ":lua require('fzf-lua').files() <CR>"),
+	dashboard.button("p", "󰍉  Find file", [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files() end<CR>]]),
 	dashboard.button("t", "  Tree", ":NvimTreeOpen<CR>"),
 	dashboard.button("c", "  Config", ":e ~/.config/nvim/<CR>"),
 	dashboard.button("m", "  Mappings", ":e ~/.config/nvim/lua/config/mappings.lua<CR>"),
