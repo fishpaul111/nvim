@@ -1,23 +1,27 @@
-local alpha = require('alpha')
+local alpha = require("alpha")
 local dashboard = require("alpha.themes.dashboard")
 dashboard.section.header.val = {
-	[[                          ,]],
-	[[               ()       _/{]],
-	[[        ,_         o  .'   './`>]],
-	[[        _}\_ O       / a ((  =<]],
-	[[   <`\.'    '. o     '.,__,.'\_>]],
-	[[    >    )) e \           \)]],
-	[[   <_/'.,___,.']],
-	[[          (/]],
+  [[                          ,]],
+  [[               ()       _/{]],
+  [[        ,_         o  .'   './`>]],
+  [[        _}\_ O       / a ((  =<]],
+  [[   <`\.'    '. o     '.,__,.'\_>]],
+  [[    >    )) e \           \)]],
+  [[   <_/'.,___,.']],
+  [[          (/]],
 }
 
 dashboard.section.buttons.val = {
-	dashboard.button("n", "  New file", ":ene <BAR> startinsert <CR>"),
-	dashboard.button("p", "󰍉  Find file", ":lua require('fzf-lua').files() <CR>"),
-	dashboard.button("t", "  Tree", ":NvimTreeOpen<CR>"),
-	dashboard.button("c", "  Config", ":e ~/.config/nvim/<CR>"),
-	dashboard.button("m", "  Mappings", ":e ~/.config/nvim/lua/config/mappings.lua<CR>"),
-	dashboard.button("q", "󰅙  Quit", ":q!<CR>"),
+  dashboard.button("n", "  New file", ":ene <BAR> startinsert <CR>"),
+  dashboard.button(
+    "p",
+    "󰍉  Find file",
+    [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files() end<CR>]]
+  ),
+  dashboard.button("t", "  Tree", ":NvimTreeOpen<CR>"),
+  dashboard.button("c", "  Config", ":e ~/.config/nvim/<CR>"),
+  dashboard.button("m", "  Mappings", ":e ~/.config/nvim/lua/config/mappings.lua<CR>"),
+  dashboard.button("q", "󰅙  Quit", ":q!<CR>"),
 }
 
 dashboard.section.footer.val = function()
