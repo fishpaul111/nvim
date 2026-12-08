@@ -7,7 +7,8 @@ local ending = { unix = "\n", dos = "\r\n", mac = "\r" }
 -- Return whether a buffer contains a named, editable text file.
 local function is_text(buf)
   local opts = vim.bo[buf]
-  return opts.buftype == "" and not opts.binary and vim.api.nvim_buf_get_name(buf) ~= ""
+  local name = vim.api.nvim_buf_get_name(buf)
+  return opts.buftype == "" and not opts.binary and type(name) == "string" and name ~= ""
 end
 
 -- Return whether a buffer's file name has a Markdown extension.
