@@ -1,3 +1,7 @@
+if not require("config.cli").has("git") then
+	return
+end
+
 require('gitsigns').setup {
   signs = {
     add          = { text = '┃' },

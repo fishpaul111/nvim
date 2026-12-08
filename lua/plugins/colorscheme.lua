@@ -1,4 +1,4 @@
--- catppuccin + gruvbox colorscheme configuration
+-- Catppuccin and Rose Pine colorscheme configuration
 
 require("catppuccin").setup({
 	flavour = "frappe",

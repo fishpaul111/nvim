@@ -1,3 +1,7 @@
+if not require("config.cli").has("fzf") then
+	return
+end
+
 require("fzf-lua").setup{
 	file_icon_padding = ' ',
 --   -- MISC GLOBAL SETUP OPTIONS, SEE BELOW
