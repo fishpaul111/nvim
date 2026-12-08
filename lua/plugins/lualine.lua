@@ -1,62 +1,63 @@
-local lualine = require('lualine')
+local lualine = require("lualine")
+local has_git = require("config.cli").has("git")
 
 local diagnostics = {
-	"diagnostics",
-	sources = { "nvim_diagnostic" },
-	sections = { "error", "warn" },
-	symbols = { error = " ", warn = " " },
-	colored = true,
-	update_in_insert = false,
-	always_visible = true,
-	cond = function()
-		return vim.bo.filetype ~= "markdown"
-	end,
+  "diagnostics",
+  sources = { "nvim_diagnostic" },
+  sections = { "error", "warn" },
+  symbols = { error = " ", warn = " " },
+  colored = true,
+  update_in_insert = false,
+  always_visible = true,
+  cond = function()
+    return vim.bo.filetype ~= "markdown"
+  end,
 }
 
 local diff = {
-	"diff",
-	colored = true,
-	symbols = { added = " ", modified = " ", removed = " " },
+  "diff",
+  colored = true,
+  symbols = { added = " ", modified = " ", removed = " " },
 }
 
 local mode = {
-	"mode",
-	fmt = function(str)
-		return "-- " .. str .. " --"
-	end,
+  "mode",
+  fmt = function(str)
+    return "-- " .. str .. " --"
+  end,
 }
 
 local branch = {
-	"branch",
-	icon = "",
+  "branch",
+  icon = "",
 }
 
 local progress = function()
-	local current_line = vim.fn.line(".")
-	local total_lines = vim.fn.line("$")
-	local chars = { "", "", "" } --adding more chars will still work
-	local line_ratio = current_line / total_lines
-	local index = math.ceil(line_ratio * #chars)
-	return chars[index] .. " " .. math.floor(line_ratio * 100) .. "%%"
+  local current_line = vim.fn.line(".")
+  local total_lines = vim.fn.line("$")
+  local chars = { "", "", "" } --adding more chars will still work
+  local line_ratio = current_line / total_lines
+  local index = math.ceil(line_ratio * #chars)
+  return chars[index] .. " " .. math.floor(line_ratio * 100) .. "%%"
 end
 
 lualine.setup({
-options = {
-	icons_enabled = true,
-	theme = "auto",
-	component_separators = { left = "", right = "" },
-	section_separators = { left = "", right = "" },
-	disabled_filetypes = { "alpha", "dashboard" },
-	always_divide_middle = true,
-	},
+  options = {
+    icons_enabled = true,
+    theme = "auto",
+    component_separators = { left = "", right = "" },
+    section_separators = { left = "", right = "" },
+    disabled_filetypes = { "alpha", "dashboard" },
+    always_divide_middle = true,
+  },
 
-sections = {
-	lualine_a = { branch },
-	lualine_b = { mode },
-	lualine_c = { diagnostics },
-	lualine_x = { diff, "fileformat", "filetype" },
-	lualine_y = { "location" },
-	lualine_z = { progress },
-	},
-	extensions = { 'nvim-tree' },
+  sections = {
+    lualine_a = has_git and { branch } or {},
+    lualine_b = { mode },
+    lualine_c = { diagnostics },
+    lualine_x = has_git and { diff, "fileformat", "filetype" } or { "fileformat", "filetype" },
+    lualine_y = { "location" },
+    lualine_z = { progress },
+  },
+  extensions = { "nvim-tree" },
 })
