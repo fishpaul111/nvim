@@ -5,15 +5,18 @@ local format_names = { unix = "LF", dos = "CRLF", mac = "CR" }
 local editorconfig_formats = { lf = "unix", crlf = "dos", cr = "mac" }
 local ending = { unix = "\n", dos = "\r\n", mac = "\r" }
 
+-- Return whether a buffer contains a named, editable text file.
 local function is_text(buf)
   local opts = vim.bo[buf]
   return opts.buftype == "" and not opts.binary and vim.api.nvim_buf_get_name(buf) ~= ""
 end
 
+-- Return whether a buffer's file name has a Markdown extension.
 local function is_markdown(buf)
   return vim.endswith(vim.api.nvim_buf_get_name(buf):lower(), ".md")
 end
 
+-- Resolve EditorConfig and project rules for the buffer, or return nil if excluded.
 local function policy_for(buf)
   local policy = vim.b[buf].editorconfig
   policy = type(policy) == "table" and policy or {}
@@ -30,6 +33,7 @@ local function policy_for(buf)
   return policy, project
 end
 
+-- Diagnose whitespace and newline issues in a loaded text buffer.
 local function check(buf, saved)
   if not vim.api.nvim_buf_is_loaded(buf) or not is_text(buf) then
     return
@@ -44,10 +48,15 @@ local function check(buf, saved)
   local markdown = is_markdown(buf)
   local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
   local issues = {}
+  -- Append a diagnostic using the buffer's zero-based row and column coordinates.
   local function add(row, col, message, end_col)
     issues[#issues + 1] = {
-      lnum = row, col = col, end_col = end_col,
-      message = message, severity = vim.diagnostic.severity.WARN, source = "whitespace",
+      lnum = row,
+      col = col,
+      end_col = end_col,
+      message = message,
+      severity = vim.diagnostic.severity.WARN,
+      source = "whitespace",
     }
   end
 
@@ -67,8 +76,11 @@ local function check(buf, saved)
   end
 
   local last = #lines
-  if (last > 1 or lines[1] ~= "") and policy.insert_final_newline ~= "false"
-    and not (opts.endofline or (saved and opts.fixendofline)) then
+  if
+    (last > 1 or lines[1] ~= "")
+    and policy.insert_final_newline ~= "false"
+    and not (opts.endofline or (saved and opts.fixendofline))
+  then
     add(last - 1, #lines[last], "Missing final newline")
   elseif last > 1 and lines[last] == "" and policy.insert_final_newline ~= "false" then
     add(last - 1, 0, "Extra blank line at end of file")
@@ -79,12 +91,19 @@ local function check(buf, saved)
   if expected and on_disk and on_disk ~= expected then
     add(0, 0, "Expected " .. format_names[expected] .. " line endings; file has " .. format_names[on_disk])
   elseif expected and opts.fileformat ~= expected then
-    add(0, 0, "Writing this buffer will change line endings from " .. format_names[expected]
-      .. " to " .. format_names[opts.fileformat])
+    add(
+      0,
+      0,
+      "Writing this buffer will change line endings from "
+        .. format_names[expected]
+        .. " to "
+        .. format_names[opts.fileformat]
+    )
   end
   vim.diagnostic.set(namespace, buf, issues)
 end
 
+-- Detect a uniform line-ending format in text, returning nil for mixed or absent endings.
 local function uniform_format(text)
   local rest, crlf = text:gsub("\r\n", "")
   local lf = rest:find("\n", 1, true) ~= nil
@@ -98,12 +117,14 @@ local function uniform_format(text)
   end
 end
 
+-- Apply the configured pre-commit whitespace hooks to a temporary copy of the text.
 local function fix_copy(input, markdown, policy, project)
   local target = policy.end_of_line
   if not editorconfig_formats[target] then
     target = ({ unix = "lf", dos = "crlf", mac = "cr" })[uniform_format(input)] or "auto"
   end
   local path = vim.fn.tempname() .. (markdown and ".md" or ".txt")
+  -- Catch file or hook errors so the temporary file can be removed afterward.
   local ok, output = pcall(function()
     local file = assert(io.open(path, "wb"))
     local written, err = file:write(input)
@@ -143,6 +164,7 @@ local function fix_copy(input, markdown, policy, project)
   return output
 end
 
+-- Fix whitespace in the current buffer according to EditorConfig and project policy.
 function M.fix()
   local buf = vim.api.nvim_get_current_buf()
   local opts = vim.bo[buf]
@@ -186,12 +208,14 @@ function M.fix()
   check(buf, false)
 end
 
+-- Register whitespace diagnostics and saved-format tracking autocmds.
 function M.setup()
   local group = vim.api.nvim_create_augroup("user_whitespace", { clear = true })
   vim.diagnostic.config({ virtual_text = true }, namespace)
 
   vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     group = group,
+    -- Capture the on-disk line-ending format, then check the new buffer.
     callback = function(event)
       local buf = event.buf
       if not is_text(buf) then
@@ -204,6 +228,7 @@ function M.setup()
       end
       vim.b[buf].whitespace_original_format = observed
       vim.b[buf].whitespace_saved_format = observed
+      -- Wait until the buffer event completes before querying its final state.
       vim.schedule(function()
         check(buf, false)
       end)
@@ -212,6 +237,7 @@ function M.setup()
 
   vim.api.nvim_create_autocmd("BufWritePost", {
     group = group,
+    -- Refresh the saved format after writes and recheck newline diagnostics.
     callback = function(event)
       local buf = event.buf
       if not is_text(buf) or vim.fn.fnamemodify(event.match, ":p") ~= vim.api.nvim_buf_get_name(buf) then

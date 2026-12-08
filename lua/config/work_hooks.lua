@@ -2,23 +2,36 @@ local M = {}
 
 local fit = "/grmn/prj/fit/"
 local projects = {
-  { root = fit .. "savanna/scripts/python/", target = "py310", ruff_rev = "production/4.2.0" },
   {
-    root = fit .. "machamp/", target = "py38", clang = true,
+    root = fit .. "machamp/",
+    target = "py38",
+    clang = true,
     exclude = { "^PMA/.*%.pb%.[ch]$", "^FIT/", "^PB/", "^configs/.*%.cobra%.cfg$" },
   },
   {
-    root = fit .. "machop/", target = "py310", preserve_quotes = true, clang = true, extra_clang_types = true,
+    root = fit .. "machop/",
+    target = "py310",
+    preserve_quotes = true,
+    clang = true,
+    extra_clang_types = true,
     exclude = { "^APP/imu_fusion/AHRS/madgwick_revised" },
     exclude_eof = { "^bootloaders/", "%.cobra%.cfg$", "^prj/fit/config%.csv" },
   },
   {
-    root = fit .. "savanna/", target = "py310", preserve_quotes = true, clang = true, extra_clang_types = true,
+    root = fit .. "savanna/",
+    target = "py310",
+    preserve_quotes = true,
+    clang = true,
+    extra_clang_types = true,
     exclude = { "^test/tools/bin/libftdi1%-config$" },
     exclude_eof = { "^bootloaders/", "%.cobra%.cfg$" },
   },
+  {
+    -- Add more project configurations here.
+  },
 }
 
+-- Return the work-project configuration that owns a path, if any.
 function M.project(path)
   for _, project in ipairs(projects) do
     if vim.startswith(path, project.root) then
@@ -27,6 +40,7 @@ function M.project(path)
   end
 end
 
+-- Check whether a path matches one of a project's exclusion patterns.
 function M.excluded(path, project, key)
   local relative = path:sub(#project.root + 1)
   for _, pattern in ipairs(project[key] or {}) do
@@ -37,10 +51,9 @@ function M.excluded(path, project, key)
   return false
 end
 
--- Reuse installed hook environments. Cache directory names differ by machine.
+-- Find an executable in a cached pre-commit environment for a repository revision.
 function M.executable(repo, rev, name)
-  local cache = vim.env.PRE_COMMIT_HOME
-    or vim.fs.joinpath(vim.env.XDG_CACHE_HOME or "~/.cache", "pre-commit")
+  local cache = vim.env.PRE_COMMIT_HOME or vim.fs.joinpath(vim.env.XDG_CACHE_HOME or "~/.cache", "pre-commit")
   cache = vim.fs.normalize(cache)
   local dirs = vim.uv.fs_scandir(cache)
   if not dirs then
@@ -69,6 +82,7 @@ function M.executable(repo, rev, name)
   end
 end
 
+-- Find a Garmin clang-format version pin in the nearest applicable style file.
 function M.clang_version(path, default)
   local found_style = false
   for dir in vim.fs.parents(path) do
@@ -91,6 +105,7 @@ function M.clang_version(path, default)
   return found_style and default or nil
 end
 
+-- Build formatter arguments and environment for a project's Ruff wrapper.
 function M.python_formatter(path, project)
   local rev = project.ruff_rev or "production/3.9.0"
   local wrapper = M.executable("technology/codingstandards", rev, "garmin-ruff-format")
@@ -107,6 +122,7 @@ function M.python_formatter(path, project)
   return argv, settings
 end
 
+-- Resolve a project-pinned whitespace hook, falling back to PATH.
 function M.whitespace_fixer(name, project)
   return (project and M.executable("external/tools/pre-commit-hooks", "production/v6.0.0.garmin.2", name))
     or (vim.fn.executable(name) == 1 and name or nil)

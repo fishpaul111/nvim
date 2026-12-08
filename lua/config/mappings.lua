@@ -2,7 +2,7 @@
 local cli = require("config.cli")
 
 local function map(m, k, v, desc)
-	vim.keymap.set(m, k, v, { noremap = true, silent = true, desc = desc })
+  vim.keymap.set(m, k, v, { noremap = true, silent = true, desc = desc })
 end
 
 -- set leader
@@ -21,10 +21,10 @@ map("n", "<leader>q", ":BufferClose<CR>", "close buffer")
 -- map("n", "<leader>U", "::bufdo bd<CR>") --close all
 
 -- buffer position nav + reorder
-map('n', '<AS-h>', '<Cmd>BufferMovePrevious<CR>')
-map('n', '<AS-j>', '<Cmd>BufferMovePrevious<CR>')
-map('n', '<AS-k>', '<Cmd>BufferMoveNext<CR>')
-map('n', '<AS-l>', '<Cmd>BufferMoveNext<CR>')
+map("n", "<AS-h>", "<Cmd>BufferMovePrevious<CR>")
+map("n", "<AS-j>", "<Cmd>BufferMovePrevious<CR>")
+map("n", "<AS-k>", "<Cmd>BufferMoveNext<CR>")
+map("n", "<AS-l>", "<Cmd>BufferMoveNext<CR>")
 -- map('n', '<A-1>', '<Cmd>BufferGoto 1<CR>')
 -- map('n', '<A-2>', '<Cmd>BufferGoto 2<CR>')
 -- map('n', '<A-3>', '<Cmd>BufferGoto 3<CR>')
@@ -49,9 +49,9 @@ map("n", "<C-l>", "<C-w>l")
 
 -- fzf and grep
 map("n", "<C-p>", function() --search cwd
-	if cli.ensure("fzf") then
-		require("fzf-lua").files()
-	end
+  if cli.ensure("fzf") then
+    require("fzf-lua").files()
+  end
 end)
 -- map("n", "<leader>Fh", ":lua require('fzf-lua').files({ cwd = '~/' })<CR>") --search home
 -- map("n", "<leader>Fc", ":lua require('fzf-lua').files({ cwd = '~/.config' })<CR>") --search .config
@@ -59,22 +59,22 @@ end)
 -- map("n", "<leader>Ff", ":lua require('fzf-lua').files({ cwd = '..' })<CR>") --search above
 -- map("n", "<leader>Fr", ":lua require('fzf-lua').resume()<CR>") --last search
 map("n", "<leader>f", function()
-	if cli.ensure("fzf") and cli.ensure("rg") then
-		require("fzf-lua").grep()
-	end
+  if cli.ensure("fzf") and cli.ensure("rg") then
+    require("fzf-lua").grep()
+  end
 end, "grep")
 map("n", "<leader>F", function()
-	if cli.ensure("fzf") and cli.ensure("rg") then
-		require("fzf-lua").grep_cword()
-	end
+  if cli.ensure("fzf") and cli.ensure("rg") then
+    require("fzf-lua").grep_cword()
+  end
 end, "grep under cursor")
 
 -- formatting
 map("n", "<leader>m", function()
-	require("config.format").run()
+  require("config.format").run()
 end, "Run formatter")
 map("n", "<leader>M", function()
-	require("config.whitespace").fix()
+  require("config.whitespace").fix()
 end, "Fix whitespace")
 
 -- misc
@@ -87,9 +87,9 @@ map("n", "<leader>w", ":w<CR>", "write")
 -- map("n", "<leader>mv", ":!mv % ") --move a file to a new dir
 map("n", "<leader>R", ":so %<CR>", "reload nvim config")
 map("n", "<leader>u", function()
-	if cli.ensure("xdg-open") then
-		vim.fn.jobstart({ "xdg-open", vim.fn.expand("<cWORD>") }, { detach = true })
-	end
+  if cli.ensure("xdg-open") then
+    vim.fn.jobstart({ "xdg-open", vim.fn.expand("<cWORD>") }, { detach = true })
+  end
 end, "open url")
 -- map("v", "<leader>i", "=gv") --auto indent
 -- map("n", "<leader>W", ":set wrap!<CR>") --toggle wrap
@@ -102,18 +102,15 @@ map("n", "<A-l>", "<C-I>") --jump forward
 -- map("n", "[c", ":lua require('decisive').align_csv_prev_col()<cr>")
 -- map("n", "]c", ":lua require('decisive').align_csv_next_col()<cr>")
 
-
 -- map("n", "<leader>H", function() --toggle htop in term
 --     _G.htop:toggle()
 -- end)
-
 
 -- map("n", "<leader>ma", function() --quick make in dir of buffer
 -- 	local bufdir = vim.fn.expand("%:p:h")
 -- 	vim.cmd("lcd " .. bufdir)
 -- 	vim.cmd("!sudo make uninstall && sudo make clean install %")
 -- end)
-
 
 -- map("n", "<leader>n", function() --toggle relative vs absolute line numbers
 -- 	if vim.wo.relativenumber then
