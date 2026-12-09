@@ -55,7 +55,7 @@ Plug("j-hui/fidget.nvim") --LSP status
 Plug("neovim/nvim-lspconfig") --LSP plugin for nvim
 Plug("mason-org/mason.nvim") --package manager external editor tooling
 Plug("mason-org/mason-lspconfig.nvim") --link mason and lspconfig plugins
-Plug("WhoIsSethDaniel/mason-tool-installer.nvim") --isntall tools for mason
+Plug("WhoIsSethDaniel/mason-tool-installer.nvim") --install tools for mason
 
 vim.call("plug#end")
 
