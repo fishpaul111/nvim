@@ -23,8 +23,6 @@ map("n", "<leader>!", "<cmd>noautocmd w<CR>", "save no-format")
 
 -- Buffer navigation and reorder.
 map("n", "<S-h>", ":bp<CR>")
-map("n", "<S-j>", ":bn<CR>")
-map("n", "<S-k>", ":bp<CR>")
 map("n", "<S-l>", ":bn<CR>")
 map("n", "<AS-h>", "<Cmd>BufferMovePrevious<CR>")
 map("n", "<AS-j>", "<Cmd>BufferMovePrevious<CR>")
