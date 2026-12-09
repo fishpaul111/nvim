@@ -51,6 +51,11 @@ Plug("catgoose/nvim-colorizer.lua", { ["as"] = "nvim-colorizer-maintained" }) --
 Plug("ibhagwan/fzf-lua") --fuzzy finder and grep
 Plug("MeanderingProgrammer/render-markdown.nvim") --render md inline
 Plug("emmanueltouzery/decisive.nvim") --view csv files
+Plug("j-hui/fidget.nvim") --LSP status
+Plug("neovim/nvim-lspconfig") --LSP plugin for nvim
+Plug("mason-org/mason.nvim") --package manager external editor tooling
+Plug("mason-org/mason-lspconfig.nvim") --link mason and lspconfig plugins
+Plug("WhoIsSethDaniel/mason-tool-installer.nvim") --install tools for mason
 
 vim.call("plug#end")
 
@@ -92,5 +97,6 @@ require("plugins.nvim-tree")
 require("plugins.render-markdown")
 require("plugins.treesitter")
 require("plugins.which-key")
+require("plugins.lsp")
 
 load_theme()
