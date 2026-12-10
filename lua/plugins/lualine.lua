@@ -1,4 +1,3 @@
-local lualine = require("lualine")
 local has_git = require("config.cli").has("git")
 
 local diagnostics = {
@@ -18,6 +17,12 @@ local diff = {
   "diff",
   colored = true,
   symbols = { added = " ", modified = " ", removed = " " },
+  source = function()
+    local status = vim.b.gitsigns_status_dict
+    if status then
+      return { added = status.added, modified = status.changed, removed = status.removed }
+    end
+  end,
 }
 
 local mode = {
@@ -36,11 +41,10 @@ local progress = function()
   local current_line = vim.fn.line(".")
   local total_lines = vim.fn.line("$")
   local line_ratio = current_line / total_lines
-  local index = math.ceil(line_ratio * #chars)
   return math.floor(line_ratio * 100) .. "%%"
 end
 
-lualine.setup({
+local opts = {
   options = {
     icons_enabled = true,
     theme = "auto",
@@ -59,4 +63,10 @@ lualine.setup({
     lualine_z = { progress },
   },
   extensions = { "nvim-tree" },
-})
+}
+
+return {
+  "nvim-lualine/lualine.nvim",
+  dependencies = { "nvim-tree/nvim-web-devicons" },
+  opts = opts,
+}

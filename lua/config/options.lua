@@ -30,7 +30,7 @@ local options = {
 
   foldmethod = "expr",
   foldlevel = 99, --disable folding, lower #s enable
-  foldexpr = "nvim_treesitter#foldexpr()",
+  foldexpr = "v:lua.vim.treesitter.foldexpr()",
 
   termguicolors = true,
 

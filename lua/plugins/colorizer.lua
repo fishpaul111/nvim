@@ -1,4 +1,4 @@
-require("colorizer").setup({
+local opts = {
   filetypes = { "*" },
   user_default_options = {
     RGB = true, -- #RGB hex codes
@@ -10,4 +10,11 @@ require("colorizer").setup({
     css = true, -- Enable all CSS features: rgb_fn, hsl_fn, names, RGB, RRGGBB
     css_fn = true, -- Enable all CSS *functions*: rgb_fn, hsl_fn
   },
-})
+}
+
+return {
+  "catgoose/nvim-colorizer.lua",
+  name = "nvim-colorizer-maintained",
+  main = "colorizer",
+  opts = opts,
+}

@@ -1,11 +1,13 @@
 local M = {}
 
 local dependencies = {
-  { name = "curl", commands = { "curl" }, reason = "vim-plug bootstrap" },
   { name = "git", commands = { "git" }, reason = "plugin installation and Git integrations" },
+  { name = "curl", commands = { "curl" }, reason = "downloads for Mason tools" },
+  { name = "unzip", commands = { "unzip" }, reason = "extracting Mason tool archives" },
+  { name = "node", commands = { "node" }, reason = "running Pyright" },
+  { name = "npm", commands = { "npm" }, reason = "installing Pyright with Mason" },
   { name = "fzf", commands = { "fzf" }, reason = "fuzzy finder mappings" },
   { name = "rg", commands = { "rg" }, reason = "search mappings" },
-  { name = "xdg-open", commands = { "xdg-open" }, reason = "the open-URL mapping" },
   {
     name = "clipboard provider (xclip, xsel, wl-clipboard, pbcopy, or win32yank)",
     reason = "the unnamedplus system clipboard",
