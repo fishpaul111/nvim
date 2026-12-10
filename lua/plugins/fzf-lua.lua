@@ -1,8 +1,4 @@
-if not require("config.cli").has("fzf") then
-  return
-end
-
-require("fzf-lua").setup({
+local opts = {
   file_icon_padding = " ",
   --   -- MISC GLOBAL SETUP OPTIONS, SEE BELOW
   --   -- fzf_bin = ...,
@@ -60,4 +56,15 @@ require("fzf-lua").setup({
       ["shift-up"] = "preview-page-up",
     },
   },
-})
+}
+
+return {
+  "ibhagwan/fzf-lua",
+  dependencies = { "nvim-tree/nvim-web-devicons" },
+  opts = opts,
+  config = function(_, options)
+    if require("config.cli").has("fzf") then
+      require("fzf-lua").setup(options)
+    end
+  end,
+}

@@ -1,8 +1,4 @@
-if not require("config.cli").has("git") then
-  return
-end
-
-require("gitsigns").setup({
+local opts = {
   signs = {
     add = { text = "┃" },
     change = { text = "┃" },
@@ -51,4 +47,14 @@ require("gitsigns").setup({
     row = 0,
     col = 1,
   },
-})
+}
+
+return {
+  "lewis6991/gitsigns.nvim",
+  opts = opts,
+  config = function(_, options)
+    if require("config.cli").has("git") then
+      require("gitsigns").setup(options)
+    end
+  end,
+}
