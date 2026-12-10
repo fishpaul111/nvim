@@ -131,7 +131,7 @@ function M.run()
   end
   local input = table.concat(original, "\n") .. (opts.endofline and "\n" or "")
   local output = run_command(argv, input)
-  -- Ruff can return no stdout for a file excluded by the formatter configuration.
+  -- Ruff can return no stdout for an excluded file.
   if not output or (opts.filetype == "python" and output == "") then
     return
   end
