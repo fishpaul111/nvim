@@ -52,6 +52,11 @@ map("n", "<leader>xe", "<C-w>=", "Equalize splits")
 map("n", "<leader>xq", "<cmd>close<CR>", "Close split")
 
 -- fzf and grep
+map("n", "<leader>:", function()
+  if cli.ensure("fzf") then
+    require("fzf-lua").command_history()
+  end
+end, "Search command history")
 map("n", "<C-p>", function() -- search cwd
   if cli.ensure("fzf") then
     require("fzf-lua").files()
