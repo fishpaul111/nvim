@@ -64,9 +64,6 @@ end, "grep under cursor")
 map("n", "<leader>m", function()
   require("config.format").run()
 end, "run formatter")
-map("n", "<leader>M", function()
-  require("config.whitespace").fix()
-end, "fix whitespace")
 
 -- Misc
 map("n", "<leader>e", ":NvimTreeToggle<CR>", "view filetree")
