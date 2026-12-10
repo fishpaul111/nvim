@@ -20,7 +20,7 @@ return {
       dashboard.button(
         "p",
         "󰍉  Find file",
-        [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files() end<CR>]]
+        [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files({ cwd = vim.g.startup_cwd }) end<CR>]]
       ),
       dashboard.button("e", "  Tree", ":NvimTreeOpen<CR>"),
       dashboard.button("d", "  Diff", "<cmd>DiffviewOpen<CR>"),

@@ -1,4 +1,5 @@
 vim.g.start_time = vim.fn.reltime()
+vim.g.startup_cwd = vim.fn.getcwd()
 
 require("config.mappings")
 require("config.options")

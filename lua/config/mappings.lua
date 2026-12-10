@@ -1,6 +1,6 @@
 -- mappings, including plugins
 local cli = require("config.cli")
-local startup_cwd = vim.fn.getcwd()
+local startup_cwd = vim.g.startup_cwd
 
 local function map(m, k, v, desc)
   vim.keymap.set(m, k, v, { noremap = true, silent = true, desc = desc })
@@ -57,9 +57,9 @@ map("n", "<leader>:", function()
     require("fzf-lua").command_history()
   end
 end, "Search command history")
-map("n", "<C-p>", function() -- search cwd
+map("n", "<C-p>", function() -- search launch directory
   if cli.ensure("fzf") then
-    require("fzf-lua").files()
+    require("fzf-lua").files({ cwd = startup_cwd })
   end
 end)
 map("n", "<leader>f", function() -- grep
