@@ -38,13 +38,32 @@ vim.api.nvim_create_autocmd("BufDelete", {
   end,
 })
 
--- Close nvim-tree if it is the last buffer open.
-vim.api.nvim_create_autocmd("BufEnter", {
-  pattern = "*",
+vim.api.nvim_create_autocmd("QuitPre", {
   group = augroup,
-  callback = function()
-    if #vim.api.nvim_list_bufs() == 1 and vim.bo.filetype == "NvimTree" then
-      vim.cmd("quit")
+  desc = "Close NvimTree when quitting the last editing window in the tab",
+  nested = true,
+  callback = function(event)
+    if vim.bo[event.buf].filetype == "NvimTree" then
+      return
+    end
+
+    local current = vim.api.nvim_get_current_win()
+    if vim.api.nvim_win_get_config(current).relative ~= "" then
+      return
+    end
+
+    local tree
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+      if win ~= current and vim.api.nvim_win_get_config(win).relative == "" then
+        if vim.bo[vim.api.nvim_win_get_buf(win)].filetype ~= "NvimTree" then
+          return
+        end
+        tree = win
+      end
+    end
+
+    if tree then
+      vim.api.nvim_win_close(tree, false)
     end
   end,
 })
