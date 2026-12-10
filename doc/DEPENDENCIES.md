@@ -64,7 +64,7 @@ Open `nvim`: lazy.nvim installs the plugins using [lazy-lock.json](../../lazy-lo
 
 ## Git Diffs and History
 
-Diffview uses the Git install above. Press `D` on the landing page to open the working-tree diff, or `<leader>d` for more shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
+Diffview uses the Git install above. Press `d` on the landing page to open the working-tree diff, or `<leader>d` for more shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
 
 ## Tree-sitter
 
