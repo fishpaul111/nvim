@@ -7,7 +7,7 @@ return {
     { "<leader>dh", "<cmd>DiffviewFileHistory --all<cr>", desc = "Repository history" },
     { "<leader>dt", "<cmd>DiffviewToggleFiles<cr>", desc = "Toggle file panel" },
     { "<leader>dr", "<cmd>DiffviewRefresh<cr>", desc = "Refresh diff" },
-    { "<leader>dc", "<cmd>DiffviewClose<cr>", desc = "Close diff or history" },
+    { "<leader>dq", "<cmd>DiffviewClose<cr>", desc = "Close diff or history" },
   },
   opts = {
     git_cmd = { "sh", vim.fn.stdpath("config") .. "/scripts/diffview-git.sh" },

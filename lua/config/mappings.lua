@@ -1,5 +1,6 @@
 -- mappings, including plugins
 local cli = require("config.cli")
+local startup_cwd = vim.fn.getcwd()
 
 local function map(m, k, v, desc)
   vim.keymap.set(m, k, v, { noremap = true, silent = true, desc = desc })
@@ -51,12 +52,12 @@ map("n", "<C-p>", function() -- search cwd
 end)
 map("n", "<leader>f", function() -- grep
   if cli.ensure("fzf") and cli.ensure("rg") then
-    require("fzf-lua").grep()
+    require("fzf-lua").grep({ cwd = startup_cwd })
   end
 end, "Grep")
 map("n", "<leader>F", function() -- grep the word under the cursor
   if cli.ensure("fzf") and cli.ensure("rg") then
-    require("fzf-lua").grep_cword()
+    require("fzf-lua").grep_cword({ cwd = startup_cwd })
   end
 end, "Grep word under cursor")
 
