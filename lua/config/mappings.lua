@@ -18,7 +18,14 @@ map("i", "jj", "<Esc>")
 
 -- Make save and close operations more intuitive.
 map("n", "<C-s>", "<cmd> w<CR>")
-map("n", "<C-q>", "<cmd> BufferClose<CR>")
+map("n", "<C-q>", function()
+  local diffview = package.loaded["diffview.lib"]
+  if diffview and diffview.get_current_view() then
+    vim.cmd.DiffviewClose()
+  else
+    vim.cmd.BufferClose()
+  end
+end, "Close buffer or Diffview")
 map("n", "<leader>Q", ":BufferClose!<CR>", "Quit without saving")
 map("n", "<leader>!", "<cmd>noautocmd w<CR>", "Save without formatting")
 
