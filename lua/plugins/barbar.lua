@@ -1,5 +1,4 @@
-vim.g.barbar_auto_setup = false -- disable auto-setup
-require("barbar").setup({
+local opts = {
   animation = false,
 
   -- Enable/disable current/total tabpages indicator (top right corner)
@@ -45,4 +44,13 @@ require("barbar").setup({
   sidebar_filetypes = { -- Set the filetypes which barbar will offset itself for
     NvimTree = true,
   },
-})
+}
+
+return {
+  "romgrk/barbar.nvim",
+  dependencies = { "nvim-tree/nvim-web-devicons", "lewis6991/gitsigns.nvim" },
+  init = function()
+    vim.g.barbar_auto_setup = false
+  end,
+  opts = opts,
+}

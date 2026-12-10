@@ -1,15 +1,15 @@
 -- Catppuccin and Rose Pine colorscheme configuration
 
-require("catppuccin").setup({
+local catppuccin = {
   flavour = "frappe",
   transparent_background = true,
   styles = {
     sidebars = "transparent",
     floats = "transparent",
   },
-})
+}
 
-require("rose-pine").setup({
+local rose_pine = {
   variant = "auto", -- auto, main, moon, or dawn
   dark_variant = "main", -- main, moon, or dawn
   dim_inactive_windows = false,
@@ -86,8 +86,12 @@ require("rose-pine").setup({
     --     highlight.fg = palette.foam
     -- end
   end,
-})
+}
 
 -- SET COLORSCHEME
 -- Switch for this session with :colorscheme rose-pine or :colorscheme catppuccin.
 -- For the startup theme, edit the first line of lua/config/saved_theme.
+return {
+  { "catppuccin/nvim", name = "catppuccin", priority = 1000, opts = catppuccin },
+  { "rose-pine/neovim", name = "rose-pine", priority = 1000, opts = rose_pine },
+}

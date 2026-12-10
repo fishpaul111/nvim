@@ -1,4 +1,4 @@
-require("render-markdown").setup({
+local opts = {
   link = {
     -- Turn on / off inline link icon rendering.
     enabled = true,
@@ -136,4 +136,10 @@ require("render-markdown").setup({
     above = 0,
     below = 0,
   },
-})
+}
+
+return {
+  "MeanderingProgrammer/render-markdown.nvim",
+  dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+  opts = opts,
+}

@@ -1,17 +1,26 @@
 -- theme choice is saved in a file for persistence on restart
--- could use a plugin instead, but hey, this is more fun
 -- lualine follows the active colorscheme automatically
 
 local theme_file = vim.fn.stdpath("config") .. "/lua/config/saved_theme"
+local M = {}
 
 -- Apply the colorscheme name saved for the next Neovim startup.
-_G.load_theme = function()
+function M.load()
   local file = io.open(theme_file, "r")
+  local theme = "lukin"
   if file then
-    local theme = file:read("*l")
+    local saved = vim.trim(file:read("*l") or "")
     file:close()
-    if theme and theme ~= "" then
-      vim.cmd("colorscheme " .. theme)
+    if saved ~= "" then
+      theme = saved
     end
   end
+
+  local ok, err = pcall(vim.cmd.colorscheme, theme)
+  if not ok then
+    vim.notify(tostring(err) .. "; using lukin instead", vim.log.levels.WARN)
+    vim.cmd.colorscheme("lukin")
+  end
 end
+
+return M

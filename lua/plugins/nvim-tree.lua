@@ -1,6 +1,8 @@
 local cli = require("config.cli")
 
-require("nvim-tree").setup({
+local opts = {
+  disable_netrw = true,
+  hijack_netrw = false,
   git = {
     enable = cli.has("git"),
   },
@@ -37,14 +39,19 @@ require("nvim-tree").setup({
   },
   sync_root_with_cwd = true, --fix to open cwd with tree
   respect_buf_cwd = true,
-  update_cwd = true,
   update_focused_file = {
     enable = true,
-    update_cwd = true,
-    update_root = true,
+    update_root = { enable = true },
   },
-})
-
-vim.g.nvim_tree_respect_buf_cwd = 1
+}
 
 -- use g? for bindings help while in tree
+return {
+  "nvim-tree/nvim-tree.lua",
+  dependencies = { "nvim-tree/nvim-web-devicons" },
+  init = function()
+    vim.g.loaded_netrw = 1
+    vim.g.loaded_netrwPlugin = 1
+  end,
+  opts = opts,
+}

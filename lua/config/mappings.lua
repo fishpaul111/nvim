@@ -70,11 +70,7 @@ end, "fix whitespace")
 
 -- Misc
 map("n", "<leader>e", ":NvimTreeToggle<CR>", "view filetree")
-map("n", "<leader>u", function()
-  if cli.ensure("xdg-open") then
-    vim.fn.jobstart({ "xdg-open", vim.fn.expand("<cWORD>") }, { detach = true })
-  end
-end, "open url")
+vim.keymap.set("n", "<leader>u", "gx", { remap = true, desc = "open link or file" })
 map("n", "<A-h>", "<C-O>") --jump back
 map("n", "<A-l>", "<C-I>") --jump forward
 
