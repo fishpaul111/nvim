@@ -1,3 +1,43 @@
+local sidebar_filetypes = { NvimTree = true, DiffviewFiles = true }
+
+local function setup_sidebar_offsets()
+  local api = vim.api
+  local barbar = require("barbar.api")
+  local offsets = { left = 0, right = 0 }
+  local group = api.nvim_create_augroup("user_barbar_sidebars", { clear = true })
+
+  local function update_offsets()
+    local widths = { left = 0, right = 0 }
+    for _, win in ipairs(api.nvim_tabpage_list_wins(0)) do
+      local buf = api.nvim_win_get_buf(win)
+      if sidebar_filetypes[vim.bo[buf].filetype] and api.nvim_win_get_config(win).relative == "" then
+        local col = api.nvim_win_get_position(win)[2]
+        local side = col < vim.o.columns / 2 and "left" or "right"
+        widths[side] = widths[side] + api.nvim_win_get_width(win) + 1
+      end
+    end
+
+    widths.left = math.max(0, widths.left - 1)
+    for side, width in pairs(widths) do
+      if offsets[side] ~= width then
+        offsets[side] = width
+        barbar.set_offset(width, nil, nil, side)
+      end
+    end
+  end
+
+  api.nvim_create_autocmd({ "BufWinEnter", "BufWinLeave", "TabEnter", "WinClosed", "WinResized" }, {
+    group = group,
+    callback = vim.schedule_wrap(update_offsets),
+  })
+  api.nvim_create_autocmd("FileType", {
+    group = group,
+    pattern = vim.tbl_keys(sidebar_filetypes),
+    callback = vim.schedule_wrap(update_offsets),
+  })
+  update_offsets()
+end
+
 local opts = {
   animation = false,
 
@@ -40,10 +80,6 @@ local opts = {
     inactive = { button = "×" },
     visible = { modified = { buffer_number = false } },
   },
-
-  sidebar_filetypes = { -- Set the filetypes which barbar will offset itself for
-    NvimTree = true,
-  },
 }
 
 return {
@@ -53,4 +89,8 @@ return {
     vim.g.barbar_auto_setup = false
   end,
   opts = opts,
+  config = function(_, config)
+    require("barbar").setup(config)
+    setup_sidebar_offsets()
+  end,
 }

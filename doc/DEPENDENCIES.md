@@ -62,6 +62,10 @@ tmp=$(mktemp -d) &&
 
 Open `nvim`: lazy.nvim installs the plugins using [lazy-lock.json](../../lazy-lock.json). Use `:Lazy restore` to restore the locked versions. Mason installs `clangd`, `lua-language-server`, `pyright`, `ruff`, and `stylua` and puts them on Neovim's `PATH`. No separate shell installs are needed for editor use. Run `:MasonToolsInstall` to retry missing tools; check `:Mason` or `:MasonLog` for results.
 
+## Git Diffs and History
+
+Diffview uses the Git install above. Press `d` on the landing page to open the working-tree diff, or `<leader>d` for more shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
+
 ## Tree-sitter
 
 Tree-sitter works out of the box for C, Lua, and Markdown (including inline Markdown) with the upstream Neovim build. [treesitter.lua](../plugins/treesitter.lua) enables highlighting and indentation for configured filetypes when a parser is available; it does not install extra parsers.
@@ -106,5 +110,5 @@ tmp=$(mktemp -d) &&
   install -m 755 "$tmp/shfmt" "$HOME/.local/bin/shfmt" && rm -r "$tmp"
 ```
 
-- **<leader>, then `m`** formats the buffer without saving. C/C++ tries `clang-format-22`, `clang-format`, then `clang-format-13`. Run `printf '13\n' > .nvim-clang-format` in a project root to pin version 13 (or use `22`); `.clang-format` determines formatting style.
-- On save, `:StripTrailingWhitespace` uses `whitespace.nvim` to trim ordinary text. Use **<leader>, then `!`** to save without trimming.
+- `<leader>` + `=` formats the buffer without saving. C/C++ tries `clang-format-22`, `clang-format`, then `clang-format-13`. Run `printf '13\n' > .nvim-clang-format` in a project root to pin version 13 (or use `22`); `.clang-format` determines formatting style.
+- On save, `:StripTrailingWhitespace` uses `whitespace.nvim` to trim ordinary text. Use `<leader>` + `!` to save without trimming.
