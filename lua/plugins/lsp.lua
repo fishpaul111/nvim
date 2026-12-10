@@ -47,28 +47,37 @@ local function setup_lsp_mappings()
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
     callback = function(event)
-      -- NOTE: Remember that Lua is a real programming language, and as such it is possible
-      -- to define small helper and utility functions so you don't have to repeat yourself.
-      --
-      -- In this case, we create a function that lets us more easily define mappings specific
-      -- for LSP related items. It sets the mode, buffer and description for us each time.
-      local map = function(keys, func, desc)
-        vim.keymap.set("n", keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
+      local client = vim.lsp.get_client_by_id(event.data.client_id)
+      if not client then
+        return
       end
 
-      -- WARN: This is not Goto Definition, this is Goto Declaration.
-      --  For example, in C this would take you to the header.
-      map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+      local function map(key, method, action, desc)
+        if client:supports_method("textDocument/" .. method, event.buf) then
+          vim.keymap.set("n", "<leader>l" .. key, action, { buffer = event.buf, desc = desc })
+        end
+      end
+
+      map("d", "definition", vim.lsp.buf.definition, "Go to definition")
+      map("D", "declaration", vim.lsp.buf.declaration, "Go to declaration")
+      map("r", "references", vim.lsp.buf.references, "Find references")
+      map("i", "implementation", vim.lsp.buf.implementation, "Go to implementation")
+      map("t", "typeDefinition", vim.lsp.buf.type_definition, "Go to type definition")
+      map("n", "rename", vim.lsp.buf.rename, "Rename symbol")
+      map("a", "codeAction", vim.lsp.buf.code_action, "Code actions")
+      map("k", "hover", vim.lsp.buf.hover, "Show hover documentation")
+      map("h", "inlayHint", function()
+        local filter = { bufnr = event.buf }
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+      end, "Toggle inlay hints")
 
       -- The following two autocommands are used to highlight references of the
       -- word under your cursor when your cursor rests there for a little while.
       --    See `:help CursorHold` for information about when this is executed
       --
       -- When you move your cursor, the highlights will be cleared (the second autocommand).
-      local client = vim.lsp.get_client_by_id(event.data.client_id)
       if
-        client
-        and client:supports_method("textDocument/documentHighlight", event.buf)
+        client:supports_method("textDocument/documentHighlight", event.buf)
         and #vim.api.nvim_get_autocmds({ group = highlight_group, buffer = event.buf, event = "CursorHold" }) == 0
       then
         vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
@@ -82,17 +91,6 @@ local function setup_lsp_mappings()
           group = highlight_group,
           callback = vim.lsp.buf.clear_references,
         })
-      end
-
-      -- The following code creates a keymap to toggle inlay hints in your
-      -- code, if the language server you are using supports them
-      --
-      -- This may be unwanted, since they displace some of your code
-      if client and client:supports_method("textDocument/inlayHint", event.buf) then
-        map("<leader>th", function()
-          local filter = { bufnr = event.buf }
-          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
-        end, "[T]oggle Inlay [H]ints")
       end
     end,
   })

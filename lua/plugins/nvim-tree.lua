@@ -35,7 +35,7 @@ local opts = {
       min = 31,
       max = "50%",
     },
-    side = "right",
+    side = "left",
   },
   sync_root_with_cwd = true, --fix to open cwd with tree
   respect_buf_cwd = true,

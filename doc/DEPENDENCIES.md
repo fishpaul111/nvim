@@ -110,5 +110,5 @@ tmp=$(mktemp -d) &&
   install -m 755 "$tmp/shfmt" "$HOME/.local/bin/shfmt" && rm -r "$tmp"
 ```
 
-- **<leader>, then `m`** formats the buffer without saving. C/C++ tries `clang-format-22`, `clang-format`, then `clang-format-13`. Run `printf '13\n' > .nvim-clang-format` in a project root to pin version 13 (or use `22`); `.clang-format` determines formatting style.
-- On save, `:StripTrailingWhitespace` uses `whitespace.nvim` to trim ordinary text. Use **<leader>, then `!`** to save without trimming.
+- `<leader>` + `=` formats the buffer without saving. C/C++ tries `clang-format-22`, `clang-format`, then `clang-format-13`. Run `printf '13\n' > .nvim-clang-format` in a project root to pin version 13 (or use `22`); `.clang-format` determines formatting style.
+- On save, `:StripTrailingWhitespace` uses `whitespace.nvim` to trim ordinary text. Use `<leader>` + `!` to save without trimming.

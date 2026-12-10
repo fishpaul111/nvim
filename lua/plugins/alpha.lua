@@ -23,6 +23,7 @@ return {
         [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files() end<CR>]]
       ),
       dashboard.button("e", "  Tree", ":NvimTreeOpen<CR>"),
+      dashboard.button("D", "  Diff", "<cmd>DiffviewOpen<CR>"),
       dashboard.button("c", "  Config", "<cmd>edit " .. vim.fn.fnameescape(config_dir .. "/") .. "<CR>"),
       dashboard.button(
         "m",

@@ -10,7 +10,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Disable the space key's default behavior in Normal and Visual modes.
-vim.keymap.set({"n", "v"}, "<Space>", "<Nop>", { silent = true })
+vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
 -- Map "jj" to the Esc key to make exiting Instert mode much easiser.
 map("i", "jj", "<Esc>")
@@ -18,12 +18,12 @@ map("i", "jj", "<Esc>")
 -- Make save and close operations more intuitive.
 map("n", "<C-s>", "<cmd> w<CR>")
 map("n", "<C-q>", "<cmd> BufferClose<CR>")
-map("n", "<leader>Q", ":BufferClose!<CR>", "quit without saving")
-map("n", "<leader>!", "<cmd>noautocmd w<CR>", "save no-format")
+map("n", "<leader>Q", ":BufferClose!<CR>", "Quit without saving")
+map("n", "<leader>!", "<cmd>noautocmd w<CR>", "Save without formatting")
 
 -- Buffer navigation and reorder.
-map("n", "<S-h>", ":bp<CR>")
-map("n", "<S-l>", ":bn<CR>")
+map("n", "<S-h>", "<cmd>BufferPrevious<CR>", "Go to buffer on the left")
+map("n", "<S-l>", "<cmd>BufferNext<CR>", "Go to buffer on the right")
 map("n", "<AS-h>", "<Cmd>BufferMovePrevious<CR>")
 map("n", "<AS-j>", "<Cmd>BufferMovePrevious<CR>")
 map("n", "<AS-k>", "<Cmd>BufferMoveNext<CR>")
@@ -38,10 +38,10 @@ map("n", "<C-Down>", ":resize +2<CR>")
 map("n", "<C-Up>", ":resize -2<CR>")
 map("n", "<C-Right>", ":vertical resize +2<CR>")
 map("n", "<C-Left>", ":vertical resize -2<CR>")
-map("n", "<leader>|", "<C-w>v", "new vertical split")
-map("n", "<leader>-", "<C-w>s", "new horizontal split")
-map("n", "<leader>se", "<C-w>=>", "balance splits")
-map("n", "<leader>sx", ":close<CR>", "close split")
+map("n", "<leader>x|", "<C-w>v", "New vertical split")
+map("n", "<leader>x-", "<C-w>s", "New horizontal split")
+map("n", "<leader>xe", "<C-w>=", "Equalize splits")
+map("n", "<leader>xq", "<cmd>close<CR>", "Close split")
 
 -- fzf and grep
 map("n", "<C-p>", function() -- search cwd
@@ -53,21 +53,20 @@ map("n", "<leader>f", function() -- grep
   if cli.ensure("fzf") and cli.ensure("rg") then
     require("fzf-lua").grep()
   end
-end, "grep")
+end, "Grep")
 map("n", "<leader>F", function() -- grep the word under the cursor
   if cli.ensure("fzf") and cli.ensure("rg") then
     require("fzf-lua").grep_cword()
   end
-end, "grep under cursor")
+end, "Grep word under cursor")
 
 -- Formatting
-map("n", "<leader>m", function()
+map("n", "<leader>=", function()
   require("config.format").run()
-end, "run formatter")
+end, "Run formatter")
 
 -- Misc
-map("n", "<leader>e", ":NvimTreeToggle<CR>", "view filetree")
-vim.keymap.set("n", "<leader>u", "gx", { remap = true, desc = "open link or file" })
+map("n", "<leader>e", ":NvimTreeToggle<CR>", "Toggle file tree")
+vim.keymap.set("n", "<leader>u", "gx", { remap = true, desc = "Open link or file" })
 map("n", "<A-h>", "<C-O>") --jump back
 map("n", "<A-l>", "<C-I>") --jump forward
-
