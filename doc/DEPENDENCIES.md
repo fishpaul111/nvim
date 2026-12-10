@@ -62,6 +62,10 @@ tmp=$(mktemp -d) &&
 
 Open `nvim`: lazy.nvim installs the plugins using [lazy-lock.json](../../lazy-lock.json). Use `:Lazy restore` to restore the locked versions. Mason installs `clangd`, `lua-language-server`, `pyright`, `ruff`, and `stylua` and puts them on Neovim's `PATH`. No separate shell installs are needed for editor use. Run `:MasonToolsInstall` to retry missing tools; check `:Mason` or `:MasonLog` for results.
 
+## Git Diffs and History
+
+Diffview uses the Git install above. Press `D` on the landing page to open the working-tree diff, or `<leader>d` for more shortcuts. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
+
 ## Tree-sitter
 
 Tree-sitter works out of the box for C, Lua, and Markdown (including inline Markdown) with the upstream Neovim build. [treesitter.lua](../plugins/treesitter.lua) enables highlighting and indentation for configured filetypes when a parser is available; it does not install extra parsers.
