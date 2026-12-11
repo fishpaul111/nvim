@@ -60,6 +60,12 @@ local function setup_lsp_mappings()
 
       map("d", "definition", vim.lsp.buf.definition, "Go to definition")
       map("D", "declaration", vim.lsp.buf.declaration, "Go to declaration")
+      if client:supports_method("textDocument/definition", event.buf) then
+        vim.keymap.set("n", "<C-LeftMouse>", vim.lsp.buf.definition, {
+          buffer = event.buf,
+          desc = "Go to definition",
+        })
+      end
       map("r", "references", vim.lsp.buf.references, "Find references")
       map("i", "implementation", vim.lsp.buf.implementation, "Go to implementation")
       map("t", "typeDefinition", vim.lsp.buf.type_definition, "Go to type definition")
@@ -70,6 +76,21 @@ local function setup_lsp_mappings()
         local filter = { bufnr = event.buf }
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
       end, "Toggle inlay hints")
+      vim.keymap.set("n", "<leader>lR", function()
+        local clients = vim.lsp.get_clients({ bufnr = event.buf })
+        if #clients == 0 then
+          vim.notify("No LSP client attached to this buffer", vim.log.levels.WARN)
+          return
+        end
+
+        for _, attached_client in ipairs(clients) do
+          vim.lsp.stop_client(attached_client.id)
+        end
+
+        vim.defer_fn(function()
+          vim.cmd.edit()
+        end, 100)
+      end, { buffer = event.buf, desc = "Restart LSP" })
 
       -- The following two autocommands are used to highlight references of the
       -- word under your cursor when your cursor rests there for a little while.
