@@ -7,6 +7,7 @@ return {
       { "<leader>d", group = "Diffview" },
       { "<leader>l", group = "LSP" },
       { "<leader>x", group = "Splits" },
+      { "<leader>g", group = "Grep" },
     },
     replace = {
       -- Format only the labels shown in the popup; leave the mappings themselves unchanged.
