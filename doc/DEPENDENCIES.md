@@ -62,6 +62,16 @@ tmp=$(mktemp -d) &&
 
 Open `nvim`: lazy.nvim installs the plugins using [lazy-lock.json](../../lazy-lock.json). Use `:Lazy restore` to restore the locked versions. Mason installs `clangd`, `lua-language-server`, `pyright`, `ruff`, and `stylua` and puts them on Neovim's `PATH`. No separate shell installs are needed for editor use. Run `:MasonToolsInstall` to retry missing tools; check `:Mason` or `:MasonLog` for results.
 
+## Optional tmux workflow
+
+Use tmux 3.2a or newer with `~/.config/tmux/tmux.conf`. If TPM isn't installed yet, run `git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm`. Start tmux and press `Ctrl+Space`, then `Shift+i`, to install the configured tmux plugins (vim-tmux-navigator and tmux-resurrect). Neovim installs its side of [vim-tmux-navigator](../lua/plugins/tmux-navigator.lua) through lazy.nvim. Reload an existing tmux server with `tmux source-file ~/.config/tmux/tmux.conf`.
+
+- `Ctrl+h/j/k/l` moves between Neovim splits and tmux panes.
+- Tmux prefix key is current let to Ctrl+Space.
+- Press the prefix key, then `|` for a left/right split, `-` for a top/bottom split, `e` to equalize neighboring panes, or `q` to close the active pane after confirmation. New panes start in the active pane's working directory.
+- Press the prefix key, then `Alt+Shift+h/j/k/l` to swap the active pane with its neighbor in that direction. Focus follows the moved pane.
+- Press the prefix key, then `Ctrl+s` to save a tmux layout or `Ctrl+r` to restore it.
+
 ## Git Diffs and History
 
 Diffview uses the Git install above. Press `d` on the landing page to open the working-tree diff, or `<leader>d` for more shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
