@@ -52,26 +52,26 @@ map("n", "<leader>xe", "<C-w>=", "Equalize splits")
 map("n", "<leader>xq", "<cmd>close<CR>", "Close split")
 
 -- fzf and grep
-map("n", "<leader>:", function()
+map("n", "<leader>g:", function()
   if cli.ensure("fzf") then
     require("fzf-lua").command_history()
   end
 end, "Search command history")
-map("n", "<C-p>", function() -- search launch directory
+map("n", "<C-p>", function() -- search files in launch directory
   if cli.ensure("fzf") then
     require("fzf-lua").files({ cwd = startup_cwd })
   end
 end)
-map("n", "<leader>f", function() -- grep
+map("n", "<leader>gb", function() -- grep in current buffer
   if cli.ensure("fzf") and cli.ensure("rg") then
-    require("fzf-lua").grep({ cwd = startup_cwd })
+    require("fzf-lua").lgrep_curbuf({ cwd = startup_cwd })
   end
-end, "Grep")
-map("n", "<leader>F", function() -- grep the word under the cursor
+end, "Grep in buffer")
+map("n", "<leader>gp", function() -- grep in launch directory (project)
   if cli.ensure("fzf") and cli.ensure("rg") then
-    require("fzf-lua").grep_cword({ cwd = startup_cwd })
+    require("fzf-lua").live_grep({ cwd = startup_cwd })
   end
-end, "Grep word under cursor")
+end, "Grep in project")
 
 -- Formatting
 map("n", "<leader>=", function()
