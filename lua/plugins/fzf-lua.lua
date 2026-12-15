@@ -61,6 +61,7 @@ local opts = {
 return {
   "ibhagwan/fzf-lua",
   dependencies = { "nvim-tree/nvim-web-devicons" },
+  lazy = true,
   opts = opts,
   config = function(_, options)
     if require("config.cli").has("fzf") then
