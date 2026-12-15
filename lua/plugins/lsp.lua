@@ -122,6 +122,7 @@ end
 --  See `:help lsp-config` for information about keys and how to configure
 ---@type table<string, vim.lsp.Config>
 local servers = {
+  bashls = {},
   ruff = {
     on_attach = function(client)
       client.server_capabilities.hoverProvider = false
@@ -198,6 +199,6 @@ return {
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     dependencies = { "mason-org/mason-lspconfig.nvim" },
-    opts = { ensure_installed = vim.list_extend(vim.tbl_keys(servers), { "stylua" }) },
+    opts = { ensure_installed = vim.list_extend(vim.tbl_keys(servers), { "shellcheck", "stylua" }) },
   },
 }
