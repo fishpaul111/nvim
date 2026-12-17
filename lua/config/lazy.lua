@@ -27,4 +27,5 @@ require("lazy").setup({
   install = { missing = has_git, colorscheme = { "lukin" } },
   pkg = { enabled = false },
   rocks = { enabled = false },
+  performance = { rtp = { reset = false } }, -- turn runtime path reset off
 })
