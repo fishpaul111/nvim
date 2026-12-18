@@ -50,3 +50,9 @@ end
 vim.diagnostic.config({
   signs = false,
 })
+
+vim.filetype.add({
+  extension = {
+    gitconfig = "gitconfig",
+  },
+})
