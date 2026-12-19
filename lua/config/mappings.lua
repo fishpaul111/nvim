@@ -32,6 +32,8 @@ map("n", "<leader>!", "<cmd>noautocmd w<CR>", "Save without formatting")
 -- Buffer navigation and reorder.
 map("n", "<S-h>", "<cmd>BufferPrevious<CR>", "Go to buffer on the left")
 map("n", "<S-l>", "<cmd>BufferNext<CR>", "Go to buffer on the right")
+map("n", "<S-j>", "<C-d>", "Scroll down half a page")
+map("n", "<S-k>", "<C-u>", "Scroll up half a page")
 map("n", "<AS-h>", "<Cmd>BufferMovePrevious<CR>")
 map("n", "<AS-j>", "<Cmd>BufferMovePrevious<CR>")
 map("n", "<AS-k>", "<Cmd>BufferMoveNext<CR>")

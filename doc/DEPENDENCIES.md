@@ -67,6 +67,9 @@ Open `nvim`: lazy.nvim installs the plugins using [lazy-lock.json](../../lazy-lo
 Use tmux 3.2a or newer with `~/.config/tmux/tmux.conf`. If TPM isn't installed yet, run `git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm`. Start tmux and press `Ctrl+Space`, then `Shift+i`, to install the configured tmux plugins (vim-tmux-navigator and tmux-resurrect). Neovim installs its side of [vim-tmux-navigator](../lua/plugins/tmux-navigator.lua) through lazy.nvim. Reload an existing tmux server with `tmux source-file ~/.config/tmux/tmux.conf`.
 
 - `Ctrl+h/j/k/l` moves between Neovim splits and tmux panes.
+- In Normal mode, `Shift+h/l` switches buffers and `Shift+j/k` scrolls down/up
+  half a page, exactly like `Ctrl+d/u`.
+  The latter replaces the default `J` (join lines) and `K` (keyword help) actions.
 - Tmux prefix key is current let to Ctrl+Space.
 - Press the prefix key, then `|` for a left/right split, `-` for a top/bottom split, `e` to equalize neighboring panes, or `q` to close the active pane after confirmation. New panes start in the active pane's working directory.
 - Press the prefix key, then `Alt+Shift+h/j/k/l` to swap the active pane with its neighbor in that direction. Focus follows the moved pane.
