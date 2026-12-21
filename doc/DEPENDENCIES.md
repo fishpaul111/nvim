@@ -77,7 +77,12 @@ Use tmux 3.2a or newer with `~/.config/tmux/tmux.conf`. If TPM isn't installed y
 
 ## Git Diffs and History
 
-Diffview uses the Git install above. Press `d` on the landing page to open the working-tree diff, or `<leader>d` for more shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
+On the dashboard, `p` finds files using the existing `Ctrl+p` mapping, while `g`
+searches project contents using `<leader>gp`. Both use the directory where Neovim
+started; project grep requires `fzf` and `rg`. File search and project grep have
+distinct icons.
+
+Diffview uses the Git install above. Use `<leader>d` for its shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
 
 ## Tree-sitter
 

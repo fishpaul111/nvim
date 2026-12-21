@@ -16,20 +16,21 @@ return {
     }
 
     dashboard.section.buttons.val = {
-      dashboard.button("n", "  New file", ":ene <BAR> startinsert <CR>"),
+      dashboard.button("e", "  Tree", ":NvimTreeOpen<CR>"),
       dashboard.button(
         "p",
-        "󰍉  Find file",
-        [[<cmd>lua if require("config.cli").ensure("fzf") then require("fzf-lua").files({ cwd = vim.g.startup_cwd }) end<CR>]]
+        "󰈞  Find file",
+        "<C-p>",
+        { remap = true, silent = true, nowait = true }
       ),
-      dashboard.button("e", "  Tree", ":NvimTreeOpen<CR>"),
-      dashboard.button("d", "  Diff", "<cmd>DiffviewOpen<CR>"),
-      dashboard.button("c", "  Config", "<cmd>edit " .. vim.fn.fnameescape(config_dir .. "/") .. "<CR>"),
       dashboard.button(
-        "m",
-        "  Mappings",
-        "<cmd>edit " .. vim.fn.fnameescape(config_dir .. "/lua/config/mappings.lua") .. "<CR>"
+        "g",
+        "󰈬  Grep project",
+        "<leader>gp",
+        { remap = true, silent = true, nowait = true }
       ),
+      dashboard.button("n", "  New file", ":ene <BAR> startinsert <CR>"),
+      dashboard.button("c", "  Config", "<cmd>edit " .. vim.fn.fnameescape(config_dir .. "/") .. "<CR>"),
       dashboard.button("q", "󰅙  Quit", ":q!<CR>"),
     }
 
