@@ -1,4 +1,4 @@
-local sidebar_filetypes = { NvimTree = true, DiffviewFiles = true }
+local sidebar_filetypes = { NvimTree = true }
 
 local function setup_sidebar_offsets()
   local api = vim.api

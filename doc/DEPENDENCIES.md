@@ -75,15 +75,6 @@ Use tmux 3.2a or newer with `~/.config/tmux/tmux.conf`. If TPM isn't installed y
 - Press the prefix key, then `Alt+Shift+h/j/k/l` to swap the active pane with its neighbor in that direction. Focus follows the moved pane.
 - Press the prefix key, then `Ctrl+s` to save a tmux layout or `Ctrl+r` to restore it.
 
-## Git Diffs and History
-
-On the dashboard, `p` finds files using the existing `Ctrl+p` mapping, while `g`
-searches project contents using `<leader>gp`. Both use the directory where Neovim
-started; project grep requires `fzf` and `rg`. File search and project grep have
-distinct icons.
-
-Diffview uses the Git install above. Use `<leader>d` for its shortcuts. In a Diffview tab, `Ctrl+q` closes the whole view, including its splits. Edit [diffview-git.sh](../scripts/diffview-git.sh) for some configuration.
-
 ## Tree-sitter
 
 Tree-sitter works out of the box for C, Lua, and Markdown (including inline Markdown) with the upstream Neovim build. [treesitter.lua](../plugins/treesitter.lua) enables highlighting and indentation for configured filetypes when a parser is available; it does not install extra parsers.

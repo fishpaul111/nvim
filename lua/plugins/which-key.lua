@@ -4,7 +4,6 @@ return {
     delay = 1000,
     preset = "modern",
     spec = {
-      { "<leader>d", group = "Diffview" },
       { "<leader>l", group = "LSP" },
       { "<leader>x", group = "Splits" },
       { "<leader>g", group = "Grep" },
