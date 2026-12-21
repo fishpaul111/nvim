@@ -6,6 +6,7 @@ local palette = {
   background = "#000000",
   foreground = "#F8F8F0",
   panel = "#1E1E1E",
+  markdown_code = "#0D1B26",
   cursorline = "#101010",
   selection = "#404040",
   comment = "#666666",
@@ -27,6 +28,7 @@ local palette = {
 }
 
 local highlights = {
+  -- Editor UI
   Normal = { fg = palette.foreground, bg = palette.background },
   NormalFloat = { fg = palette.foreground, bg = palette.panel },
   FloatBorder = { fg = palette.gray, bg = palette.panel },
@@ -46,6 +48,8 @@ local highlights = {
   StatusLineNC = { fg = palette.gray, bg = palette.panel },
   Title = { fg = palette.bright_cyan, bold = true },
   Directory = { fg = palette.blue },
+
+  -- Syntax
   Comment = { fg = palette.comment },
   Constant = { fg = palette.orange },
   String = { fg = palette.yellow },
@@ -64,6 +68,8 @@ local highlights = {
   Special = { fg = palette.mint },
   Delimiter = { fg = palette.foreground },
   Todo = { fg = palette.background, bg = palette.yellow, bold = true },
+
+  -- Diagnostics and diffs
   DiagnosticError = { fg = palette.red },
   DiagnosticWarn = { fg = palette.orange },
   DiagnosticInfo = { fg = palette.blue },
@@ -72,6 +78,18 @@ local highlights = {
   DiffChange = { fg = palette.blue },
   DiffDelete = { fg = palette.red },
   DiffText = { fg = palette.blue, bold = true },
+
+  -- Tree-sitter overrides
+  ["@variable"] = { link = "Identifier" },
+  ["@variable.builtin"] = { link = "Constant" },
+  ["@variable.parameter"] = { fg = palette.orange },
+  ["@variable.member"] = { fg = palette.bright_cyan },
+  ["@function.call"] = { link = "Identifier" },
+  ["@function.builtin"] = { link = "Special" },
+  ["@keyword.type"] = { link = "StorageClass" },
+  ["@string.escape"] = { link = "Special" },
+
+  -- Plugins: nvim-tree
   NvimTreeNormal = { link = "Normal" },
   NvimTreeNormalNC = { link = "NvimTreeNormal" },
   NvimTreeNormalFloat = { link = "Normal" },
@@ -95,20 +113,35 @@ local highlights = {
   NvimTreeGitRenamedIcon = { fg = palette.blue },
   NvimTreeGitMergeIcon = { fg = palette.bright_purple },
   NvimTreeGitIgnoredIcon = { fg = palette.comment },
-  ["@variable"] = { link = "Identifier" },
-  ["@variable.builtin"] = { link = "Constant" },
-  ["@variable.parameter"] = { fg = palette.orange },
-  ["@variable.member"] = { fg = palette.bright_cyan },
-  ["@function.call"] = { link = "Identifier" },
-  ["@function.builtin"] = { link = "Special" },
-  ["@keyword.type"] = { link = "StorageClass" },
-  ["@string.escape"] = { link = "Special" },
+
+  -- Plugins: render-markdown
+  RenderMarkdownCode = { bg = palette.markdown_code },
+  RenderMarkdownCodeBorder = { fg = palette.blue, bg = palette.markdown_code },
+  RenderMarkdownCodeInfo = { fg = palette.bright_cyan, bg = palette.markdown_code, bold = true },
+  RenderMarkdownCodeInline = { fg = palette.mint, bg = palette.markdown_code },
+  RenderMarkdownH1 = { fg = palette.bright_cyan, bold = true },
+  RenderMarkdownH2 = { fg = palette.green, bold = true },
+  RenderMarkdownH3 = { fg = palette.bright_purple, bold = true },
+  RenderMarkdownH4 = { fg = palette.blue, bold = true },
+  RenderMarkdownH5 = { fg = palette.mint, bold = true },
+  RenderMarkdownH6 = { fg = palette.orange, bold = true },
+  RenderMarkdownH1Bg = { bg = "#07121A" },
+  RenderMarkdownH2Bg = { bg = "#071A10" },
+  RenderMarkdownH3Bg = { bg = "#180C1A" },
+  RenderMarkdownH4Bg = { link = "RenderMarkdownH1Bg" },
+  RenderMarkdownH5Bg = { link = "RenderMarkdownH2Bg" },
+  RenderMarkdownH6Bg = { bg = "#1A1208" },
+  RenderMarkdownQuote = { fg = palette.blue },
+  RenderMarkdownBullet = { fg = palette.blue },
+  RenderMarkdownLink = { fg = palette.bright_cyan, underline = true },
+  RenderMarkdownTableHead = { fg = palette.bright_cyan, bold = true },
 }
 
 for group, attributes in pairs(highlights) do
   vim.api.nvim_set_hl(0, group, attributes)
 end
 
+-- Terminal ANSI palette
 local terminal_colors = {
   palette.background,
   palette.red,

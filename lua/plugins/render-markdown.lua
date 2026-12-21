@@ -1,4 +1,23 @@
 local opts = {
+  -- Clear fence-line concealment cached before the renderer attaches.
+  restart_highlighter = true,
+  heading = {
+    sign = false,
+    width = "block",
+    left_pad = 1,
+    right_pad = 2,
+  },
+  code = {
+    sign = false,
+    width = "block",
+    border = "thin",
+    left_pad = 2,
+    right_pad = 2,
+    language_pad = 1,
+    inline_left = "",
+    inline_right = "",
+    inline_pad = 1,
+  },
   link = {
     -- Turn on / off inline link icon rendering.
     enabled = true,
