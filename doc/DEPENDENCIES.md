@@ -3,8 +3,8 @@
 On WSL, run the Linux commands inside your distro. Install the tools for the features you use, then
 restart Neovim. Use `:messages` to review startup warnings.
 
-Download examples assume x86-64 (Intel/AMD) Linux or WSL. On ARM64, use the ARM64 release binaries
-and matching checksums; distro-package and source-build commands stay the same.
+Download examples assume x86-64 (Intel/AMD) Linux or WSL. On ARM64, use the corresponding release
+files and checksums. Commands that install packages by name or build from source stay the same.
 
 ## Base setup
 
