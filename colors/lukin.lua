@@ -29,14 +29,21 @@ local palette = {
 
 local highlights = {
   -- Editor UI
-  Normal = { fg = palette.foreground, bg = palette.background },
+  Normal = {
+    fg = palette.foreground,
+    -- Uncomment to enable editor background
+    -- bg = palette.background,
+  },
   NormalFloat = { fg = palette.foreground, bg = palette.panel },
   FloatBorder = { fg = palette.gray, bg = palette.panel },
   Cursor = { fg = palette.background, bg = palette.white },
   CursorLine = { bg = palette.cursorline },
   CursorLineNr = { fg = palette.white, bold = true },
   LineNr = { fg = palette.gray },
-  SignColumn = { bg = palette.background },
+  SignColumn = {
+    -- Uncomment to enable signcolumn background
+    -- bg = palette.background,
+  },
   WinSeparator = { fg = palette.selection },
   Visual = { bg = palette.selection },
   Search = { fg = palette.background, bg = palette.blue },
