@@ -72,7 +72,7 @@ Use tmux 3.2a or newer with `~/.config/tmux/tmux.conf`. If TPM isn't installed y
   The latter replaces the default `J` (join lines) and `K` (keyword help) actions.
 - Tmux prefix key is current let to Ctrl+Space.
 - Press the prefix key, then `|` for a left/right split, `-` for a top/bottom split, `e` to equalize neighboring panes, or `q` to close the active pane after confirmation. New panes start in the active pane's working directory.
-- Press the prefix key, then `Alt+Shift+h/j/k/l` to swap the active pane with its neighbor in that direction. Focus follows the moved pane.
+- Press the prefix key, then `Shift+h/k` to swap the active pane backward in pane order, or `Shift+j/l` to swap it forward. Swaps wrap at the ends; focus follows the moved pane.
 - Press the prefix key, then `Ctrl+s` to save a tmux layout or `Ctrl+r` to restore it.
 
 ## Tree-sitter
