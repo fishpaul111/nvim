@@ -3,6 +3,9 @@
 On WSL, run the Linux commands inside your distro. Install the tools for the features you use, then
 restart Neovim. Use `:messages` to review startup warnings.
 
+Download examples assume x86-64 (Intel/AMD) Linux or WSL. On ARM64, use the ARM64 release binaries
+and matching checksums; distro-package and source-build commands stay the same.
+
 ## Base setup
 
 - Base tools (Debian/Ubuntu):
@@ -21,8 +24,8 @@ clipboard detection with `:checkhealth vim.provider`.
 
 Use your distro packages if they meet the version requirements: Neovim **0.12+**, fzf **0.36+**, and
 a supported Node.js release with `npm` (for Mason's Pyright). Otherwise, use the relevant download
-below. These upstream binaries target glibc Linux on x86-64 and ARM64; on other systems, use distro
-packages or upstream builds.
+below. These upstream binaries target glibc Linux; on other systems, use distro packages or upstream
+builds.
 
 Run this once in the shell where you'll paste the install commands. Keep the `PATH` export in your
 shell startup file if needed for user-local tools.
@@ -30,27 +33,22 @@ shell startup file if needed for user-local tools.
 ```sh
 mkdir -p "$HOME/.local/bin" "$HOME/.local/opt"
 export PATH="$HOME/.local/bin:$PATH"
-case "$(uname -m)" in
-  x86_64) nvim_arch=x86_64; go_arch=amd64; upstream_arch=x64 ;;
-  aarch64|arm64) nvim_arch=arm64; go_arch=arm64; upstream_arch=arm64 ;;
-  *) unset nvim_arch go_arch upstream_arch; printf '%s\n' 'Use distro packages or upstream builds on this architecture.' ;;
-esac
 ```
 
 **Neovim:**
 
 ```sh
 tmp=$(mktemp -d) &&
-  curl -fsSL "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-${nvim_arch:?}.tar.gz" -o "$tmp/nvim.tar.gz" &&
+  curl -fsSL "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz" -o "$tmp/nvim.tar.gz" &&
   tar -xzf "$tmp/nvim.tar.gz" -C "$HOME/.local/opt" &&
-  ln -sfn "$HOME/.local/opt/nvim-linux-$nvim_arch/bin/nvim" "$HOME/.local/bin/nvim" && rm -r "$tmp"
+  ln -sfn "$HOME/.local/opt/nvim-linux-x86_64/bin/nvim" "$HOME/.local/bin/nvim" && rm -r "$tmp"
 ```
 
 **fzf:**
 
 ```sh
 tmp=$(mktemp -d) &&
-  curl -fsSL "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_${go_arch:?}.tar.gz" -o "$tmp/fzf.tar.gz" &&
+  curl -fsSL "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz" -o "$tmp/fzf.tar.gz" &&
   tar -xzf "$tmp/fzf.tar.gz" -C "$tmp" fzf &&
   install -m 755 "$tmp/fzf" "$HOME/.local/bin/fzf" && rm -r "$tmp"
 ```
@@ -58,7 +56,7 @@ tmp=$(mktemp -d) &&
 **Node.js and npm:**
 
 ```sh
-node_dist="node-v24.24.0-linux-${upstream_arch:?}"
+node_dist="node-v24.24.0-linux-x64"
 node_url=https://nodejs.org/dist/v24.24.0
 tmp=$(mktemp -d) &&
   curl -fsSL "$node_url/$node_dist.tar.xz" -o "$tmp/$node_dist.tar.xz" &&
@@ -139,22 +137,19 @@ Install `uv` if needed: `curl -fsSL https://astral.sh/uv/install.sh | sh`.
 | C/C++ formatter                    | `sudo apt install clang-format` (Debian/Ubuntu)                                                                                                                    |
 | C/C++ formatter pinned to 13 or 22 | Use your distro's versioned package if available, or install one version with `uv tool install 'clang-format==13.0.1'` or `uv tool install 'clang-format==22.1.0'` |
 | Lua and Python formatters          | `:MasonInstall stylua ruff` in Neovim if Mason hasn't installed them yet                                                                                           |
-| Shell formatter                    | Upstream shfmt **3.15.0** for Bash and Zsh; install using the commands below |
+| Shell formatter                    | Upstream shfmt **3.15.0** for Bash and Zsh; install using the commands below                                                                                       |
 | Markdown formatter                 | `npm install -g --prefix "$HOME/.local" prettier` (requires Node.js and npm)                                                                                       |
 
-Install upstream shfmt with Zsh support using the architecture setup above:
+Install upstream shfmt with Zsh support:
 
 ```sh
 (
   set -e
-  case "$go_arch" in
-    amd64) sha=f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41 ;;
-    arm64) sha=80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a ;;
-  esac
+  sha=f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/shfmt"; rmdir "$tmp"' EXIT
   release="https://github.com/mvdan/sh/releases/download/v3.15.0"
-  curl -fL "$release/shfmt_v3.15.0_linux_$go_arch" -o "$tmp/shfmt"
+  curl -fL "$release/shfmt_v3.15.0_linux_amd64" -o "$tmp/shfmt"
   printf '%s  %s\n' "$sha" "$tmp/shfmt" | sha256sum -c -
   sudo install -m 755 "$tmp/shfmt" /usr/local/bin/shfmt
 )
