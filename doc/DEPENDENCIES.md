@@ -110,6 +110,7 @@ Install `uv` if needed: `curl -fsSL https://astral.sh/uv/install.sh | sh`.
 | C/C++ formatter pinned to 13 or 22 | Use your distro's versioned package if available, or install one version with `uv tool install 'clang-format==13.0.1'` or `uv tool install 'clang-format==22.1.0'` |
 | Lua and Python formatters | `:MasonInstall stylua ruff` in Neovim if Mason hasn't installed them yet |
 | Shell formatter | `sudo apt install shfmt` (Debian/Ubuntu); use the download below if unavailable |
+| Markdown formatter | `npm install -g --prefix "$HOME/.local" prettier` (requires Node.js and npm) |
 
 For `shfmt` without a distro package, use the architecture setup above, then run:
 
@@ -120,4 +121,5 @@ tmp=$(mktemp -d) &&
 ```
 
 - `<leader>` + `=` formats the buffer without saving. C/C++ tries `clang-format-22`, `clang-format`, then `clang-format-13`. Run `printf '13\n' > .nvim-clang-format` in a project root to pin version 13 (or use `22`); `.clang-format` determines formatting style.
+- Markdown uses Prettier with prose wrapping and a 100-column target; long links and code lines may exceed it.
 - On save, `:StripTrailingWhitespace` uses `whitespace.nvim` to trim ordinary text. Use `<leader>` + `!` to save without trimming.

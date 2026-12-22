@@ -7,11 +7,13 @@ local default_clang_formats = { "clang-format-22", "clang-format", "clang-format
 local stylua = "stylua"
 local ruff = "ruff"
 local shfmt = "shfmt"
+local prettier = "prettier"
 M.dependencies = {
   { name = "clang-format", commands = default_clang_formats, reason = "C and C++ formatting" },
   { name = stylua, commands = { stylua }, reason = "Lua formatting" },
   { name = ruff, commands = { ruff }, reason = "Python formatting" },
-  { name = shfmt, commands = { shfmt }, reason = "shell formatting" },
+  { name = shfmt, commands = { shfmt }, reason = "Shell formatting" },
+  { name = prettier, commands = { prettier }, reason = "Markdown formatting" },
 }
 
 -- Display a formatter warning to the user.
@@ -106,6 +108,20 @@ local function formatter_args(path, filetype, cli)
     return { ruff, "format", "--stdin-filename", path, "-" }
   elseif filetype == "sh" or filetype == "bash" then
     return { shfmt, "--filename", path, "-" }
+  elseif filetype == "zsh" then
+    return { shfmt, "-ln", "zsh", "-i", "2", "--filename", path, "-" }
+  elseif filetype == "markdown" then
+    return {
+      prettier,
+      "--parser",
+      "markdown",
+      "--prose-wrap",
+      "always",
+      "--print-width",
+      "100",
+      "--stdin-filepath",
+      path,
+    }
   end
   warn("No formatter configured for " .. (filetype ~= "" and filetype or "this filetype") .. ".")
 end
