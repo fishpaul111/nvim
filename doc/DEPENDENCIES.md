@@ -139,15 +139,27 @@ Install `uv` if needed: `curl -fsSL https://astral.sh/uv/install.sh | sh`.
 | C/C++ formatter                    | `sudo apt install clang-format` (Debian/Ubuntu)                                                                                                                    |
 | C/C++ formatter pinned to 13 or 22 | Use your distro's versioned package if available, or install one version with `uv tool install 'clang-format==13.0.1'` or `uv tool install 'clang-format==22.1.0'` |
 | Lua and Python formatters          | `:MasonInstall stylua ruff` in Neovim if Mason hasn't installed them yet                                                                                           |
-| Shell formatter                    | `sudo apt install shfmt` (Debian/Ubuntu); use the download below if unavailable                                                                                    |
+| Shell formatter                    | Upstream shfmt **3.15.0** for Bash and Zsh; install using the commands below |
 | Markdown formatter                 | `npm install -g --prefix "$HOME/.local" prettier` (requires Node.js and npm)                                                                                       |
 
-For `shfmt` without a distro package, use the architecture setup above, then run:
+Install upstream shfmt with Zsh support using the architecture setup above:
 
 ```sh
-tmp=$(mktemp -d) &&
-  curl -fsSL "https://github.com/mvdan/sh/releases/download/v3.12.0/shfmt_v3.12.0_linux_${go_arch:?}" -o "$tmp/shfmt" &&
-  install -m 755 "$tmp/shfmt" "$HOME/.local/bin/shfmt" && rm -r "$tmp"
+(
+  set -e
+  case "$go_arch" in
+    amd64) sha=f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41 ;;
+    arm64) sha=80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a ;;
+  esac
+  tmp=$(mktemp -d)
+  trap 'rm -f "$tmp/shfmt"; rmdir "$tmp"' EXIT
+  release="https://github.com/mvdan/sh/releases/download/v3.15.0"
+  curl -fL "$release/shfmt_v3.15.0_linux_$go_arch" -o "$tmp/shfmt"
+  printf '%s  %s\n' "$sha" "$tmp/shfmt" | sha256sum -c -
+  sudo install -m 755 "$tmp/shfmt" /usr/local/bin/shfmt
+)
+hash -r
+shfmt --version
 ```
 
 - `<leader>` + `=` formats the buffer without saving. C/C++ tries `clang-format-22`, `clang-format`,
